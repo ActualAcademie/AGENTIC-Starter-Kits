@@ -1,5 +1,20 @@
 ## Unreleased
 
+## 2.1.0 - 2026-11-29
+
+- Introduit le contrat de construction rapide en quatre phases `discover`, `build`, `verify`, `deliver`.
+- Réutilise les empreintes, Goals, rapports et décisions déjà validés au lieu de recommencer les analyses.
+- Borne explicitement les passes, spécialistes, cycles de correction, audits et PR.
+- Renforce les modes `intake-fast`, `feature`, `global-feature` et `audit`.
+- Ajoute un test de scénario dédié à l orchestration 2.1.
+
+## 2.0.37 - 2026-11-29
+
+- Ajoute les modes `intake-fast`, `quick-fix`, `feature`, `global-feature` et `audit`.
+- Empêche une demande courante de déclencher automatiquement un audit exhaustif.
+- Borne les inventaires, cycles de correction et audits complets par work item.
+- Ajoute un test de scénario commun Codex et Claude pour le routage proportionné.
+
 ## 2.0.36 - 2026-11-29
 
 - Ajoute un mode de refonte frontend globale pour traiter plusieurs dashboards comme une seule feature.
