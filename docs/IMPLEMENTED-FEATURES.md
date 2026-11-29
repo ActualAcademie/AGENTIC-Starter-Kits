@@ -6,7 +6,21 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.0.34` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.0.36` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.0.36
+
+- Traite une refonte de plusieurs dashboards comme un seul lot produit.
+- Répartit les pages indépendantes entre plusieurs agents frontend après validation du socle partagé.
+- Interdit les audits lourds pendant l implémentation et limite les corrections finales à deux cycles.
+- Ajoute un test de scénario commun aux distributions Codex et Claude.
+
+## Version 2.0.35
+
+- Impose une refonte frontend par étapes, avec composition et validation desktop avant toute QA responsive.
+- Exige que le Coordinateur délègue réellement le périmètre à l agent frontend lorsqu il est disponible.
+- Rend la preuve Docker dépendante du SHA réellement observé et regroupe l audit visuel final.
+- Ajoute un test de parité du pipeline entre Codex et Claude.
 
 ## Version 2.0.34
 
