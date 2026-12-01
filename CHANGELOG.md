@@ -1,5 +1,11 @@
 ## Unreleased
 
+## 2.1.2 - 2026-12-01
+
+- Impose Playwright exclusivement pour les captures, comparaisons et preuves de rendu visuel.
+- Interdit de considérer une inspection manuelle du navigateur comme preuve, sauf demande explicite.
+- Ajoute une politique visuelle dédiée, son chargement par les agents frontend, QA et coordinateur, ainsi qu'un test de non-régression.
+
 ## 2.1.1 - 2026-11-30
 
 - Réessaie automatiquement la synchronisation shared après un échec temporaire au lieu de bloquer définitivement le projet.

@@ -1,5 +1,7 @@
 # Historique des versions
 
+| 2.1.2 | 2026-12-01 | Impose Playwright exclusivement pour les preuves visuelles et ajoute les contrôles Codex/Claude associés. |
+
 | 2.1.1 | 2026-11-30 | Synchronisation shared automatiquement retentée après échec temporaire, avec fallback local contrôlé et comportement identique Codex/Claude. |
 
 | 2.1.0 | 2026-11-29 | Version majeure d orchestration rapide avec quatre phases, routage proportionné, budgets et anti-boucles renforcés. |
