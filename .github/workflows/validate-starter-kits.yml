@@ -45,6 +45,9 @@ jobs:
       - name: Validate global frontend orchestration contracts
         run: bash tests/test-global-frontend-redesign.sh && bash tests/test-frontend-delivery-pipeline.sh
 
+      - name: Validate Playwright visual proof policy
+        run: bash tests/test-visual-proof-policy.sh
+
       - name: Validate executable governance gates
         run: bash scripts/test-executable-gates.sh
 

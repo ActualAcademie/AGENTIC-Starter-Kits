@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.1` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.2` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.2
+
+- Utilise Playwright exclusivement pour les captures, comparaisons avant/après et preuves de rendu visuel.
+- Refuse une preuve visuelle fondée uniquement sur une inspection manuelle, sauf demande explicite.
+- Exige dans chaque rapport le SHA, l'URL, le viewport, les interactions, les états, les anomalies et les chemins des captures.
+- Charge cette règle dans les agents coordinateur, frontend et QA de Codex et Claude.
 
 ## Version 2.1.1
 
