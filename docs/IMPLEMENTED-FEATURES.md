@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.2` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.3` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.3
+
+- Produit un diagnostic non vide pour chaque échec de synchronisation shared.
+- Enregistre la phase, la cause, le code de sortie, les horodatages et la sortie du synchroniseur.
+- Distingue une vérification de version échouée, un timeout et un échec du synchroniseur.
+- Conserve le diagnostic pendant le fallback local pour permettre une correction ultérieure fondée sur des preuves.
 
 ## Version 2.1.2
 
