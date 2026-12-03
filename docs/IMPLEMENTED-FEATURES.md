@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.3` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.4` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.4
+
+- Verrouille le tour après l'émission d'un questionnaire interactif.
+- Retourne un état `waiting-for-user` contrôlé tant que la réponse n'est pas reçue.
+- Empêche les messages ou outils intermédiaires de remplacer visuellement le questionnaire.
+- Réaffiche la demande depuis le runtime si l'interface la masque.
 
 ## Version 2.1.3
 

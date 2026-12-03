@@ -51,6 +51,9 @@ jobs:
       - name: Validate synchronization diagnostics
         run: bash tests/test-sync-diagnostics.sh
 
+      - name: Validate interactive questionnaire lock
+        run: bash tests/test-questionnaire-lock.sh
+
       - name: Validate executable governance gates
         run: bash scripts/test-executable-gates.sh
 
