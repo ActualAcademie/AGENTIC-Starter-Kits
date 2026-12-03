@@ -13,6 +13,7 @@ Ce document est la référence synthétique du comportement livré par les kits.
 - Parallélise les demandes intermédiaires indépendantes sans suspendre le Goal principal.
 - Sérialise uniquement le lot en conflit et reprend automatiquement l action principale.
 - Ajoute un test CI dédié à cette orchestration.
+- Ajoute une récupération manuelle `workflow_dispatch` lorsque GitHub ne crée pas automatiquement le run PR.
 
 ## Version 2.1.4
 
