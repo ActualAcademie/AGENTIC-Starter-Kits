@@ -1,5 +1,7 @@
 # Historique des versions
 
+| 2.1.5 | 2026-12-03 | Parallélise les demandes intermédiaires indépendantes et conserve le Goal principal actif. |
+
 | 2.1.4 | 2026-12-03 | Verrouille les questionnaires interactifs jusqu'à réponse et empêche leur disparition après un message intermédiaire. |
 
 | 2.1.3 | 2026-12-03 | Rend les échecs de synchronisation causaux et vérifiables au lieu de produire des marqueurs `failed` incomplets. |

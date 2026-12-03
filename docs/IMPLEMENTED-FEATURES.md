@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.4` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.5` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.5
+
+- Parallélise les demandes intermédiaires indépendantes sans suspendre le Goal principal.
+- Sérialise uniquement le lot en conflit et reprend automatiquement l action principale.
+- Ajoute un test CI dédié à cette orchestration.
+- Ajoute une récupération manuelle `workflow_dispatch` lorsque GitHub ne crée pas automatiquement le run PR.
 
 ## Version 2.1.4
 
