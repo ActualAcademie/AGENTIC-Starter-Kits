@@ -32,3 +32,5 @@ printf 'WAITING-FOR-USER [%s]\n%s\n' "$request_id" "$question"
 number=1
 while [ "$#" -gt 0 ]; do printf '%s) %s [%s]\n' "$number" "$2" "$1"; shift 2; number=$((number + 1)); done
 printf 'Réponds avec le numéro ou l’identifiant. Aucune reprise automatique avant ta réponse.\n'
+printf 'INPUT-LOCK: waiting-for-user; aucun autre message ou outil ne doit être émis avant resolve-user-input.sh.\n' >&2
+exit 4
