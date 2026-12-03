@@ -48,6 +48,9 @@ jobs:
       - name: Validate Playwright visual proof policy
         run: bash tests/test-visual-proof-policy.sh
 
+      - name: Validate synchronization diagnostics
+        run: bash tests/test-sync-diagnostics.sh
+
       - name: Validate executable governance gates
         run: bash scripts/test-executable-gates.sh
 
