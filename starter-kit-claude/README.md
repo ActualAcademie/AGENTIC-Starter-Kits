@@ -2,7 +2,7 @@
 
 La version 2.0 inclut le runtime canonique, la migration shared et les contrôles de release multi-plateforme.
 
-![Version du kit](https://img.shields.io/badge/version-2.1.3-blue.svg)
+![Version du kit](https://img.shields.io/badge/version-2.1.4-blue.svg)
 
 Les gestionnaires sélectionnables (local, Trello ou GitHub Projects) suivent la politique commune dans `starter-kit-claude/.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`.
 
@@ -12,7 +12,7 @@ Lorsqu'une décision utilisateur est indispensable, le Coordinateur émet un que
 
 Les outils manquants sont recherchés dans le registre partagé puis proposés dans un questionnaire avant toute installation.
 
-La version 2.1.3 utilise quatre phases courtes, réessaie les mises à jour shared, conserve un diagnostic causal des échecs de synchronisation, impose Playwright pour les preuves visuelles et réutilise les preuves existantes pour éviter les analyses et audits répétés.
+La version 2.1.4 utilise quatre phases courtes, conserve les questionnaires interactifs jusqu'à réponse, réessaie les mises à jour shared, conserve un diagnostic causal des échecs de synchronisation, impose Playwright pour les preuves visuelles et réutilise les preuves existantes.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 
@@ -282,7 +282,7 @@ Le Coordinateur ne les appelle pas tous systématiquement. Il lit `.claude/SPECI
 
 Une CI en cours ne clôture jamais le work item. Le Coordinateur attend les résultats, traite les erreurs, corrige les lints et les dettes historiques du périmètre par lots, puis relance les contrôles jusqu’à la Definition of Done.
 
-Le kit est actuellement en version `2.1.3`. Toute modification du kit doit mettre à jour ce README, le changelog et la version selon `VERSIONING.md`.
+Le kit est actuellement en version `2.1.4`. Toute modification du kit doit mettre à jour ce README, le changelog et la version selon `VERSIONING.md`.
 
 Le contrat central `.claude/policies/CORE-EXECUTION-CONTRACT.md` impose un registre d obligations, huit portes de validation et une reprise persistante. Une tâche ne peut être clôturée tant qu une obligation applicable ne possède pas de preuve.
 

@@ -1,5 +1,11 @@
 ## Unreleased
 
+## 2.1.4 - 2026-12-03
+
+- Empêche un message intermédiaire de faire disparaître un questionnaire interactif non résolu.
+- Rend le code `waiting-for-user` obligatoire après l'émission et conserve la question dans le runtime.
+- Ajoute un test de verrou interactif pour Codex et Claude.
+
 ## 2.1.3 - 2026-12-03
 
 - Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
