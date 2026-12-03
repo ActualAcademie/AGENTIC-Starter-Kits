@@ -1,5 +1,13 @@
 ## Unreleased
 
+## 2.1.3 - 2026-12-03
+
+- Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
+- Conserve un diagnostic structuré lors du fallback local au lieu d'un simple marqueur `failed`.
+
+- Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
+- Conserve un diagnostic structuré lors du fallback local au lieu d'un simple marqueur `failed`.
+
 ## 2.1.2 - 2026-12-01
 
 - Impose Playwright exclusivement pour les captures, comparaisons et preuves de rendu visuel.
