@@ -51,10 +51,26 @@ if [ -x "$script_dir/flush-kit-report-outbox.sh" ]; then
 fi
 status=0
 verification_mode=remote-verified
-bash "$script_dir/check-kit-update.sh" >/dev/null 2>"$project_config/.kit-update-error" || status=$?
+sync_error="$project_config/.kit-update-error"
+sync_diagnostic="$project_config/.kit-sync-diagnostic"
+sync_attempt="$project_config/.sync-attempted"
+: > "$sync_error"
+write_sync_diagnostic() {
+  local reason="$1" exit_code="$2" phase="$3" output
+  output="$(sed -n '1,120p' "$sync_error" 2>/dev/null || true)"
+  [ -n "$output" ] || output="Aucune sortie du synchroniseur; cause enregistrée par la porte de démarrage."
+  {
+    printf 'diagnostic_version=1\n'
+    printf 'status=failed\nphase=%s\nreason=%s\nexit_code=%s\n' "$phase" "$reason" "$exit_code"
+    printf 'started_at=%s\nfinished_at=%s\n' "${sync_started_at:-unknown}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    printf 'attempt_file=%s\n' "$sync_attempt"
+    printf 'output_begin\n%s\noutput_end\n' "$output"
+  } > "$sync_diagnostic"
+}
+sync_started_at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+bash "$script_dir/check-kit-update.sh" >/dev/null 2>"$sync_error" || status=$?
 if [ "$status" -ne 0 ]; then
   if [ "$status" -eq 3 ] && [ -x "$script_dir/sync-workspace-kit.sh" ]; then
-    sync_attempt="$project_config/.sync-attempted"
     sync_timeout_seconds="${KIT_SYNC_TIMEOUT_SECONDS:-120}"
     now_epoch="$(date +%s)"
     retry_after_seconds="${KIT_SYNC_RETRY_AFTER_SECONDS:-300}"
@@ -63,7 +79,8 @@ if [ "$status" -ne 0 ]; then
       echo "KIT-SESSION: synchronisation échouée récemment; nouvelle tentative après ${retry_after_seconds}s" >&2
       status=2
     else
-      printf 'running\nattempted_at=%s\n' "$now_epoch" > "$sync_attempt"
+      printf 'status=running\nattempted_at=%s\nstarted_at=%s\n' "$now_epoch" "$sync_started_at" > "$sync_attempt"
+      : > "$sync_error"
       bash "$script_dir/sync-workspace-kit.sh" >> "$project_config/.kit-update-error" 2>&1 &
       sync_pid=$!
       sync_elapsed=0
@@ -74,24 +91,30 @@ if [ "$status" -ne 0 ]; then
       if kill -0 "$sync_pid" 2>/dev/null; then
         kill "$sync_pid" 2>/dev/null || true
         wait "$sync_pid" 2>/dev/null || true
-        printf 'failed_at=%s\n' "$(date +%s)" > "$sync_attempt"
+        printf 'status=failed\nfailed_at=%s\nreason=timeout\n' "$(date +%s)" > "$sync_attempt"
+        write_sync_diagnostic "timeout" 124 "sync-timeout"
         echo "KIT-SESSION: synchronisation interrompue après ${sync_timeout_seconds}s; utilisation du kit local" >&2
         status=2
       elif wait "$sync_pid"; then
         rm -f "$sync_attempt"
+        rm -f "$sync_diagnostic" "$sync_error"
         status=0
         verification_mode=remote-updated
       else
-        printf 'failed_at=%s\n' "$(date +%s)" > "$sync_attempt"
+        sync_exit_code="$?"
+        printf 'status=failed\nfailed_at=%s\nreason=sync-exit\nexit_code=%s\n' "$(date +%s)" "$sync_exit_code" > "$sync_attempt"
+        write_sync_diagnostic "sync-exit" "$sync_exit_code" "sync-command"
         status=2
       fi
     fi
   fi
   if [ "$status" -eq 2 ]; then
+    [ -s "$sync_diagnostic" ] || write_sync_diagnostic "fallback-local" "$status" "fallback"
     echo "KIT-SESSION: source distante indisponible ou synchronisation interrompue; utilisation contrôlée du kit local" >&2
     status=0
     verification_mode=local-fallback
   elif [ "$status" -ne 0 ]; then
+    write_sync_diagnostic "version-check" "$status" "check-kit-update"
     echo "KIT-SESSION: mise à jour requise ou vérification distante impossible" >&2
     exit 1
   fi
