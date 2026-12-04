@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 2.1.7 - 2026-12-04
+
+- Ajoute une commande de configuration Langfuse pour les projets déjà installés, sans réinitialisation.
+- Ajoute les scénarios de bascule local, VPS et désactivation avec conservation des secrets locaux.
+
 ## 2.1.6 - 2026-12-04
 
 - Ajoute le choix d'observabilité Langfuse désactivée, locale ou VPS à l'installation shared.

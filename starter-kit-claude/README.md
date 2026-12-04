@@ -2,7 +2,7 @@
 
 La version 2.0 inclut le runtime canonique, la migration shared et les contrôles de release multi-plateforme.
 
-![Version du kit](https://img.shields.io/badge/version-2.1.6-blue.svg)
+![Version du kit](https://img.shields.io/badge/version-2.1.7-blue.svg)
 
 Les gestionnaires sélectionnables (local, Trello ou GitHub Projects) suivent la politique commune dans `starter-kit-claude/.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`.
 
@@ -12,7 +12,7 @@ Lorsqu'une décision utilisateur est indispensable, le Coordinateur émet un que
 
 Les outils manquants sont recherchés dans le registre partagé puis proposés dans un questionnaire avant toute installation.
 
-La version 2.1.6 ajoute la configuration Langfuse optionnelle local ou VPS. Elle conserve les quatre phases courtes, les questionnaires persistants, la parallélisation des demandes intermédiaires, les reprises shared, les diagnostics causaux, Playwright et les preuves réutilisables.
+La version 2.1.7 ajoute la configuration Langfuse après installation, sans refaire l'initialisation. Elle conserve les quatre phases courtes, les questionnaires persistants, la parallélisation des demandes intermédiaires, les reprises shared, les diagnostics causaux, Playwright et les preuves réutilisables.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 
@@ -73,6 +73,7 @@ bash install.sh --kit claude --mode shared --target "/chemin/absolu/vers/mon-pro
 ```
 
 Ajouter `--langfuse local` pour préparer une instance Docker locale ou `--langfuse vps --langfuse-url "https://..."` pour une instance VPS. En mode interactif, l'installateur propose ces choix.
+Pour un projet déjà installé, utiliser `.claude/scripts/configure-langfuse.sh --mode local`, `.claude/scripts/configure-langfuse.sh --mode vps --url "https://..."` ou `--mode off`, sans réinitialiser le projet.
 
 Les anciennes commandes `cp` ne sont pas une méthode d'installation supportée.
 
