@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle : **2.1.8**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle : **2.1.10**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.8-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.10-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -22,6 +22,8 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - Les tâches indépendantes continuent sans boucle globale ni demande artificielle de « continue ».
 - `blocked` est réservé à une dépendance externe réellement inaccessible ou à une décision humaine indispensable.
 - Une conclusion exige des preuves, un état runtime cohérent et une livraison vérifiée.
+- La synchronisation distante du kit est bornée à 30 secondes et tourne dans un groupe isolé; un timeout arrête ses sous-processus avant le fallback local et conserve le diagnostic.
+- La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 
 Le détail des fonctionnalités et des tests est disponible dans [docs/IMPLEMENTED-FEATURES.md](docs/IMPLEMENTED-FEATURES.md).
 
@@ -38,6 +40,7 @@ Les anciennes installations par copie manuelle ne sont pas supportées.
 - Codex ou Claude Code selon l'orchestrateur choisi.
 - Un projet déjà présent sur le disque.
 - Aucun service payant supplémentaire n'est activé par défaut.
+- Python 3.11+ est détecté dans le registre partagé; si absent, le bootstrap demande l’accord avant d’installer uv et Python 3.12 dans ce registre.
 
 ### Installation Codex
 

@@ -6,11 +6,31 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.8` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.10` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.10
+
+- Limite à 30 secondes la synchronisation distante du kit au démarrage et l’exécute dans un groupe de processus isolé.
+- Arrête les descendants du synchroniseur avant le fallback local et laisse une fenêtre bornée à son nettoyage transactionnel.
+- Conserve un diagnostic de synchronisation et permet une nouvelle tentative lors d’une session ultérieure.
+- Exécute tous les tests shell de contrats Codex et Claude dans la CI.
+- Aligne les scénarios de test sur les conventions et la documentation actuelles.
+- Documente les clés publiques et secrètes Langfuse et leur stockage local.
+
+## Version 2.1.9
+
+- Corrige les manifestes d’outils TSV et valide leurs champs et lignes réels.
+- Demande un accord via le questionnaire interactif avant toute installation, puis exige une réponse affirmative persistée correspondant aux outils exacts.
+- Provisionne uv et Python 3.12 dans le registre partagé après accord.
+- Arrête l’initialisation avant toute mutation si Python 3.11+ reste absent.
+- Ajoute des scénarios isolés pour le consentement, le provisionnement et les modifications partielles.
+- Sépare les prérequis `session` des outils `task` qui ne sont chargés qu à la demande.
+- Exécute les contrôles du registre central et trois contrats jusqu’ici absents de la CI.
+- Corrige les consignes de Git Flow du dépôt source et les doublons du changelog.
 
 ## Version 2.1.8
 
-- Automatise le démarrage contrôlé et la vérification de disponibilité de Langfuse local ou VPS.
+- Automatise le démarrage contrôlé et le contrôle de disponibilité de Langfuse local ou VPS.
 
 ## Version 2.1.7
 
