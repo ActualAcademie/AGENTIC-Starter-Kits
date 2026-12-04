@@ -7,7 +7,7 @@ L'installation est exclusivement `shared`. Le socle versionné est installé une
 ## Prérequis
 
 - macOS ou Linux avec Bash et Git.
-- Python 3.11 ou plus récent.
+- Python 3.11 ou plus récent pour les scripts d’installation. Le bootstrap partagé peut proposer Python 3.12 après consentement si l’interpréteur compatible manque.
 - Codex ou Claude Code installé selon le kit choisi.
 - Un dossier de projet existant.
 - Le dépôt Agentic Starter Kits cloné localement.
@@ -45,7 +45,8 @@ bash install.sh \
   --mode shared \
   --target "/chemin/absolu/vers/mon-projet" \
   --briefs-root "$HOME/Documents/Projets/Cahier-des-Charges" \
-  --updates off
+  --updates off \
+  --langfuse local
 ```
 
 ## Installer Claude Code
@@ -56,7 +57,9 @@ bash install.sh \
   --mode shared \
   --target "/chemin/absolu/vers/mon-projet" \
   --briefs-root "$HOME/Documents/Projets/Cahier-des-Charges" \
-  --updates off
+  --updates off \
+  --langfuse vps \
+  --langfuse-url "https://langfuse.exemple.fr"
 ```
 
 L'installation interactive est également disponible :
@@ -66,6 +69,20 @@ bash install.sh
 ```
 
 Elle demande l'orchestrateur, le projet cible et le dossier commun des cahiers. `shared` est le seul mode accepté. Il ne faut pas copier manuellement `AGENTS.md`, `CLAUDE.md`, `.codex` ou `.claude`.
+
+## Choisir Langfuse
+
+L'installation interactive propose Langfuse désactivé, local ou VPS. En mode non interactif, utiliser `--langfuse off|local|vps`.
+
+- `local` prépare une configuration pour une instance Docker accessible sur `http://localhost:3000`.
+- `vps` exige une URL HTTPS existante et prépare uniquement la configuration du projet. Le kit ne se connecte pas au VPS, ne déploie rien et n'active aucun paiement.
+- `off` n'active aucune observabilité Langfuse.
+
+Le choix actif est inscrit sans secret dans `.workspace.toml` et `.agentic/observability/langfuse.toml`. Le modèle `langfuse.env.example` documente les clés publiques et secrètes. Le fichier réel `langfuse.env` doit rester local et ignoré par Git. `LANGFUSE_PUBLIC_KEY` identifie le projet Langfuse et `LANGFUSE_SECRET_KEY` autorise l’envoi des événements. Ces deux variables doivent rester dans ce fichier local, jamais dans `.workspace.toml`, un commit ou un rapport.
+
+Pour un projet déjà installé, utiliser `.codex/scripts/configure-langfuse.sh` ou `.claude/scripts/configure-langfuse.sh` avec `--mode local`, `--mode vps --url URL` ou `--mode off`. Une nouvelle initialisation n'est pas nécessaire.
+
+Le déploiement local doit suivre le [Docker Compose officiel Langfuse](https://langfuse.com/self-hosting/deployment/docker-compose). Pour un VPS, utiliser TLS, des sauvegardes et une politique de rétention adaptées. Une présence de variables ne suffit pas à déclarer la télémétrie fonctionnelle : vérifier l'URL, l'authentification et une trace de test non sensible.
 
 ## Ce qui est installé dans le projet
 
@@ -150,7 +167,7 @@ Pour Claude, remplacer `codex` par `claude`.
 
 ## Mises à jour automatiques
 
-En mode `shared`, chaque démarrage vérifie automatiquement la version distante puis synchronise le kit local avant toute action projet. Une erreur réseau temporaire déclenche une nouvelle tentative contrôlée au démarrage suivant; elle ne verrouille pas définitivement le projet et le kit local reste utilisable en fallback. La synchronisation est protégée par un verrou, une sauvegarde, une validation de cohérence et une restauration automatique en cas d'échec.
+En mode `shared`, chaque démarrage vérifie automatiquement la version distante puis synchronise le kit local avant toute action projet. Une erreur réseau temporaire déclenche une nouvelle tentative contrôlée au démarrage suivant; elle ne verrouille pas définitivement le projet et le kit local reste utilisable en fallback. La synchronisation est bornée à 30 secondes par défaut dans un groupe de processus isolé; un timeout arrête aussi ses descendants et laisse une courte fenêtre au nettoyage transactionnel. Elle est protégée par un verrou, une sauvegarde, une validation de cohérence et une restauration automatique en cas d'échec.
 
 `--updates off` concerne uniquement le workflow GitHub Actions hébergé et n'empêche pas la mise à jour locale shared au démarrage. `--updates dispatch` ajoute un workflow manuel. `--updates pr` ajoute un workflow planifié qui ouvre une PR. Ces modes sont soumis à la garde de visibilité et d'usage GitHub Actions. Un workflow existant n'est ni supprimé ni écrasé automatiquement.
 

@@ -6,6 +6,14 @@ Déclarer dans `RUNTIME-STATE.md` `orchestration_mode`, `work_item_mode`, `audit
 
 Appliquer aussi le contrat 2.1 en quatre phases `discover`, `build`, `verify`, `deliver`. Une phase validée ne revient pas en arrière sans changement d'état prouvé.
 
+## Demande reçue pendant un travail actif
+
+Une nouvelle demande pendant un Goal actif devient une sous-tâche et ne suspend pas le work item principal par défaut. Le Coordinateur la qualifie, vérifie les conflits de fichiers, services, branches et ressources, puis crée ou réactive immédiatement les spécialistes requis.
+
+Sans conflit, le lot principal reste actif et la sous-tâche est parallèle. Avec un conflit réel, seul le lot concerné est sérialisé avec une raison et une action de reprise. Le Goal entier ne doit jamais être mis en attente par défaut.
+
+Le Coordinateur ne réalise pas le travail spécialisé. Il enregistre les agents, affectations et rapports, puis reprend automatiquement l action suivante du lot principal après intégration des preuves. Aucune sous-tâche intermédiaire ne crée de micro-PR ou d audit exhaustif automatique.
+
 Le Coordinateur doit exécuter une passe d'inventaire, une passe de correction groupée et une revalidation finale. Il limite chaque agent à une relance, change d'approche après deux échecs identiques et poursuit les actions autonomes sans demander « continue » ou une confirmation intermédiaire déjà autorisée.
 
 Les audits lourds de rendu, responsive, accessibilité, performance et navigateur sont différés jusqu'à la fin du lot d'implémentation. Pendant le développement, seuls les contrôles rapides nécessaires pour éviter une régression immédiate sont autorisés. Une passe anticipée n'est permise que si l'utilisateur la demande, si un risque critique doit être tranché avant de continuer, ou si une preuve locale est indispensable pour choisir l'implémentation. Cette exception doit être inscrite dans le plan du Goal.

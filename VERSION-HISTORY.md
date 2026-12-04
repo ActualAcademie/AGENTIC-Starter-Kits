@@ -1,5 +1,15 @@
 # Historique des versions
 
+| 2.1.10 | 2026-12-04 | Borne la synchronisation à 30 secondes et arrête proprement ses descendants; exécute tous les contrats shell dans la CI et réaligne les tests et le guide Langfuse. |
+| 2.1.9 | 2026-12-04 | Corrige le registre TSV, l’approbation du bootstrap, le provisionnement central de Python et le chargement à la demande des outils de tâche, avec scénarios de non-régression dans la CI. |
+| 2.1.8 | 2026-12-04 | Automatise le démarrage contrôlé et le contrôle de disponibilité de Langfuse. |
+
+| 2.1.7 | 2026-12-04 | Ajoute la configuration Langfuse après installation sans réinitialiser le projet. |
+
+| 2.1.6 | 2026-12-04 | Ajoute le choix Langfuse désactivé, local ou VPS à l'installation shared, avec configuration sans secret et politique de preuve. |
+
+| 2.1.5 | 2026-12-03 | Parallélise les demandes intermédiaires indépendantes et conserve le Goal principal actif. |
+
 | 2.1.4 | 2026-12-03 | Verrouille les questionnaires interactifs jusqu'à réponse et empêche leur disparition après un message intermédiaire. |
 
 | 2.1.3 | 2026-12-03 | Rend les échecs de synchronisation causaux et vérifiables au lieu de produire des marqueurs `failed` incomplets. |

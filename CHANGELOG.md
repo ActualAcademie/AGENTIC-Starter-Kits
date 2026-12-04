@@ -1,5 +1,47 @@
 ## Unreleased
 
+## 2.1.10 - 2026-12-04
+
+- Limite à 30 secondes par défaut la synchronisation du kit au démarrage, l’exécute dans un groupe de processus isolé et arrête aussi ses descendants avant le fallback local.
+- Intègre toute la suite des tests shell dans un seul runner CI afin qu’aucun contrat existant ne soit omis.
+- Corrige les tests qui vérifiaient des formulations historiques au lieu des contrats actuels.
+- Complète le guide d’installation avec le rôle des clés Langfuse et leur stockage local.
+
+## 2.1.9 - 2026-12-04
+
+- Corrige les manifestes d’outils TSV et valide désormais leur structure réelle.
+- Aligne le bootstrap Codex et Claude pour exiger un accord interactif persisté avant installation.
+- Sépare les prérequis de session des outils de tâche pour éviter les installations et blocages inutiles au démarrage.
+- Installe Python 3.12 et uv dans le registre partagé après accord, puis vérifie la version dans les scripts.
+- Refuse une initialisation avant toute mutation si Python 3.11+ reste absent.
+- Ajoute des scénarios isolés pour le consentement, le provisionnement partagé et l’absence de modifications partielles.
+- Ajoute les tests du registre central à la CI et corrige les consignes Git source qui pointaient vers `develop`.
+- Supprime les puces dupliquées de la section 2.1.3.
+
+## 2.1.8 - 2026-12-04
+
+- Automatise le démarrage contrôlé et la vérification de disponibilité de Langfuse local ou VPS.
+- Ne télécharge aucun compose distant et ne crée aucun secret automatiquement.
+
+## 2.1.7 - 2026-12-04
+
+- Ajoute une commande de configuration Langfuse pour les projets déjà installés, sans réinitialisation.
+- Ajoute les scénarios de bascule local, VPS et désactivation avec conservation des secrets locaux.
+
+## 2.1.6 - 2026-12-04
+
+- Ajoute le choix d'observabilité Langfuse désactivée, locale ou VPS à l'installation shared.
+- Génère une configuration non secrète et un exemple de variables sans exposer de clé.
+- Documente le déploiement Docker local, le VPS HTTPS, la rétention et la preuve de réception d'une trace.
+- Ajoute la politique Langfuse dans les distributions Codex et Claude.
+
+## 2.1.5 - 2026-12-03
+
+- Parallélise les demandes intermédiaires indépendantes sans suspendre le Goal principal.
+- Sérialise uniquement le lot en conflit et reprend automatiquement l action principale.
+- Ajoute un test CI dédié à cette orchestration.
+- Ajoute une récupération manuelle `workflow_dispatch` lorsque GitHub ne crée pas automatiquement le run PR.
+
 ## 2.1.4 - 2026-12-03
 
 - Empêche un message intermédiaire de faire disparaître un questionnaire interactif non résolu.
@@ -7,9 +49,6 @@
 - Ajoute un test de verrou interactif pour Codex et Claude.
 
 ## 2.1.3 - 2026-12-03
-
-- Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
-- Conserve un diagnostic structuré lors du fallback local au lieu d'un simple marqueur `failed`.
 
 - Rend les échecs de synchronisation traçables avec une cause, une phase, un code de sortie, des horodatages et une sortie non vide.
 - Conserve un diagnostic structuré lors du fallback local au lieu d'un simple marqueur `failed`.

@@ -1,11 +1,13 @@
 # Point d'entrée Codex
-<!-- ENTRYPOINT-CONTRACT: 2.1.4 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.10 -->
 
 ## Contrat obligatoire de chaque nouveau chat
 
 L'agent principal de ce chat est le Coordinateur. Dès le premier message qui demande une action, il doit charger `.codex/ORCHESTRATION.md`, `PRIMARY-AGENT-POLICY.md`, `SESSION-CONTINUITY-POLICY.md`, `TASK-ROUTING-POLICY.md`, l'état runtime et le work item actif avant toute analyse, commande ou modification. Il doit créer ou reprendre le Goal natif avant toute action, puis enregistrer l'état local. Pour une tâche spécialisée, il doit créer les agents concernés et obtenir leurs identifiants réels avant de commencer. Pour une correction ou modification courante, le mode `quick-fix` est prioritaire et seuls le spécialiste propriétaire et les contrôles directement concernés sont activés. Pour une feature, les spécialistes d'implémentation travaillent d'abord ; `qa` et `auditeur` interviennent dans l'unique passe finale. Pour un audit visuel final ou une demande explicite d'audit, `frontend`, `qa` et `auditeur` sont obligatoires. Une annonce de délégation sans résultat réel bloque le travail. Le Coordinateur assemble les résultats, mais ne remplace jamais un spécialiste disponible.
 
 Pour une tâche visuelle, `frontend`, `qa` et `auditeur` sont obligatoires dans la passe appropriée.
+
+Lorsque le projet active Langfuse, lire et appliquer `.codex/policies/LANGFUSE-OBSERVABILITY-POLICY.md` avant toute instrumentation ou vérification de trace.
 
 ## Séparation stricte entre implémentation et audit
 
@@ -101,4 +103,4 @@ Si le statut est absent ou pending, répondre uniquement en demandant le cahier 
 ## Synchronisation du kit externe
 
 Si le projet contient .workspace.toml et .codex/scripts/sync-workspace-kit.sh, exécuter ce synchroniseur au début d une nouvelle session avant toute analyse. Il vérifie la version distante, sauvegarde le kit local et ne remplace jamais le cahier des charges, le profil projet, l état d exécution, les décisions, les work items ou les journaux. Si la mise à jour échoue, conserver la version actuelle et poursuivre uniquement avec le kit local après signalement.
-Les outils CLI partagés, npm et Python sont centralisés dans AGENTIC_TOOLS_HOME. Le hook SessionStart source l environnement et lance automatiquement .codex/scripts/ensure-tools.sh --bootstrap. Si un outil de base reste absent après tentative d installation, le démarrage est refusé et aucune tâche ne commence. Les contrôles doivent conserver ce PATH partagé et ne jamais réinstaller un outil dans un projet si le registre central le fournit déjà. Les dépendances applicatives verrouillées par le projet restent locales dans leur environnement afin d éviter les conflits.
+Les outils CLI, runtimes, npm et Python réutilisables sont centralisés dans AGENTIC_TOOLS_HOME. Le hook SessionStart lance .codex/scripts/ensure-tools.sh --bootstrap, qui contrôle uniquement les prérequis marqués session. Les outils marqués task sont vérifiés avec --bootstrap --require <commande> quand le travail en a besoin, puis installés après accord avec --install --require <commande>. Une absence d outil de tâche ne bloque jamais le démarrage. Les dépendances applicatives verrouillées par le projet restent locales dans leur environnement.
