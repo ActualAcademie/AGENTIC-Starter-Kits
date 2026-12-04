@@ -80,6 +80,8 @@ L'installation interactive propose Langfuse désactivé, local ou VPS. En mode n
 
 Le choix actif est inscrit sans secret dans `.workspace.toml` et `.agentic/observability/langfuse.toml`. Le modèle `langfuse.env.example` documente les clés publiques et secrètes. Le fichier réel `langfuse.env` doit rester local et ignoré par Git.
 
+Pour un projet déjà installé, utiliser `.codex/scripts/configure-langfuse.sh` ou `.claude/scripts/configure-langfuse.sh` avec `--mode local`, `--mode vps --url URL` ou `--mode off`. Une nouvelle initialisation n'est pas nécessaire.
+
 Le déploiement local doit suivre le [Docker Compose officiel Langfuse](https://langfuse.com/self-hosting/deployment/docker-compose). Pour un VPS, utiliser TLS, des sauvegardes et une politique de rétention adaptées. Une présence de variables ne suffit pas à déclarer la télémétrie fonctionnelle : vérifier l'URL, l'authentification et une trace de test non sensible.
 
 ## Ce qui est installé dans le projet
