@@ -53,6 +53,16 @@ Pour une tâche visuelle ou multi-écrans, une seule matrice couvre tous les éc
 
 Les audits lourds de rendu, responsive, accessibilité, performance et navigateur sont différés jusqu'à la fin du lot d'implémentation. Pendant le développement, seuls les contrôles rapides nécessaires pour éviter une régression immédiate sont autorisés. Une passe anticipée n'est permise que si l'utilisateur la demande, si un risque critique doit être tranché avant de continuer, ou si une preuve locale est indispensable pour choisir l'implémentation. Cette exception doit être inscrite dans le plan du Goal.
 
+## Demande reçue pendant un travail actif
+
+Une nouvelle demande utilisateur reçue pendant un Goal actif devient une sous-tâche et ne suspend pas le work item principal par défaut. Le Coordinateur la qualifie, enregistre son périmètre, puis crée ou réactive immédiatement les spécialistes requis avec un contexte minimal et des lots non recouvrants.
+
+Avant le lancement, il compare les fichiers, services, branches, ressources externes et critères de livraison de la sous-tâche avec le lot principal. Sans conflit, le lot principal reste `active` et la sous-tâche devient `parallel-active`. En cas de conflit réel, seul le lot concerné est sérialisé avec une raison et une action de reprise explicites. Le Goal entier ne doit jamais être mis en attente par défaut.
+
+Le Coordinateur ne réalise pas lui-même le travail spécialisé de la sous-tâche. Il enregistre les identifiants, affectations et rapports des agents, puis assemble leurs résultats. La sous-tâche applique le mode proportionné demandé et rejoint la vérification finale du work item principal, sans déclencher d audit exhaustif automatique.
+
+À sa fin, le Coordinateur relit les conflits, preuves et checklists, intègre le résultat dans la branche du work item principal, puis reprend automatiquement `next_action` du lot principal. Une demande intermédiaire ne crée ni micro-PR ni nouvelle branche de livraison, sauf conflit technique démontré ou demande explicite.
+
 ## Limites d'itération
 
 - Une passe d'inventaire et une passe de correction groupée avant la revalidation.

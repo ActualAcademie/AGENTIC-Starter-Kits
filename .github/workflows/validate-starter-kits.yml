@@ -5,6 +5,7 @@ on:
     branches: [dev, develop, main]
   push:
     branches: [dev, develop, main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -42,6 +43,9 @@ jobs:
       - name: Validate orchestration 2.1 modes and contract
         run: bash tests/test-orchestration-modes.sh && bash tests/test-orchestration-2-1-contract.sh
 
+      - name: Validate parallel intermediate requests
+        run: bash tests/test-parallel-intermediate-request.sh
+
       - name: Validate global frontend orchestration contracts
         run: bash tests/test-global-frontend-redesign.sh && bash tests/test-frontend-delivery-pipeline.sh
 
@@ -53,6 +57,9 @@ jobs:
 
       - name: Validate interactive questionnaire lock
         run: bash tests/test-questionnaire-lock.sh
+
+      - name: Validate Langfuse installation choices
+        run: bash tests/test-langfuse-installation.sh
 
       - name: Validate executable governance gates
         run: bash scripts/test-executable-gates.sh

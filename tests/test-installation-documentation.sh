@@ -13,6 +13,9 @@ for required in \
   '--target' \
   '--briefs-root' \
   '--updates off' \
+  '--langfuse local' \
+  '--langfuse vps' \
+  'LANGFUSE_PUBLIC_KEY' \
   'Cahier-des-Charges' \
   'projet déjà existant' \
   'GitFlow'; do
