@@ -8,6 +8,8 @@ Langfuse est une intégration optionnelle du kit. L'installation propose trois �
 - `local` référence une instance Langfuse accessible sur `http://localhost:3000`, généralement lancée avec Docker Compose selon la documentation officielle.
 - `vps` exige une URL publique HTTPS fournie par l'utilisateur. Le kit ne se connecte pas au VPS, ne crée pas de ressource et ne déclenche aucun paiement.
 
+Le script `setup-langfuse.sh` automatise la vérification des prérequis, le démarrage d'un compose local explicitement fourni, l'attente de disponibilité et le contrôle d'une URL VPS. Il ne télécharge pas de compose distant, ne crée pas de compte et ne fabrique pas de secret.
+
 Le déploiement Docker Compose officiel Langfuse regroupe plusieurs services et convient au développement local ou à une VM de test. Une production à haute disponibilité doit suivre la documentation officielle Langfuse et prévoir sauvegardes, TLS, contrôle d'accès et restauration testée.
 
 ## Secrets et données

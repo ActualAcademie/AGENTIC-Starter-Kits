@@ -31,6 +31,15 @@ bash .codex/scripts/configure-langfuse.sh --mode off
 
 Avec Claude Code, remplacer `.codex` par `.claude`. La commande met à jour `.workspace.toml`, crée la configuration non secrète et conserve les secrets locaux existants.
 
+Pour automatiser le démarrage et le contrôle de disponibilité :
+
+```bash
+bash .codex/scripts/setup-langfuse.sh --mode local --compose-file ".agentic/observability/docker-compose.yml"
+bash .codex/scripts/setup-langfuse.sh --mode vps --url "https://langfuse.exemple.fr"
+```
+
+Le mode local démarre uniquement le compose explicitement fourni et attend que l'URL réponde. Le kit ne télécharge pas silencieusement une définition Docker distante.
+
 ## Fichiers générés dans le projet
 
 - `.workspace.toml` contient le mode et l'URL, sans secret.

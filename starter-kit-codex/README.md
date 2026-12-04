@@ -2,7 +2,7 @@
 
 La version 2.0 inclut le runtime canonique, la migration shared et les contrôles de release multi-plateforme.
 
-![Version du kit](https://img.shields.io/badge/version-2.1.7-blue.svg)
+![Version du kit](https://img.shields.io/badge/version-2.1.8-blue.svg)
 
 Les gestionnaires sélectionnables (local, Trello ou GitHub Projects) suivent la politique commune dans `starter-kit-codex/.codex/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`.
 
@@ -12,7 +12,7 @@ Lorsqu'une décision utilisateur est indispensable, le Coordinateur émet un que
 
 Les outils manquants sont recherchés dans le registre partagé puis proposés dans un questionnaire avant toute installation.
 
-La version 2.1.7 ajoute la configuration Langfuse après installation, sans refaire l'initialisation. Elle conserve les quatre phases courtes, les questionnaires persistants, la parallélisation des demandes intermédiaires, les reprises shared, les diagnostics causaux, Playwright et les preuves réutilisables.
+La version 2.1.8 automatise le démarrage contrôlé et le contrôle de disponibilité de Langfuse. Elle conserve les quatre phases courtes, les questionnaires persistants, la parallélisation des demandes intermédiaires, les reprises shared, les diagnostics causaux, Playwright et les preuves réutilisables.
 
 Les rapports spécialistes sont maintenant contrôlés par le hook de fin.
 
