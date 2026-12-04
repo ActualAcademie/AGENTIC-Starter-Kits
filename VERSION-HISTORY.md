@@ -1,5 +1,7 @@
 # Historique des versions
 
+| 2.1.8 | 2026-12-04 | Automatise le démarrage contrôlé et le contrôle de disponibilité de Langfuse. |
+
 | 2.1.7 | 2026-12-04 | Ajoute la configuration Langfuse après installation sans réinitialiser le projet. |
 
 | 2.1.6 | 2026-12-04 | Ajoute le choix Langfuse désactivé, local ou VPS à l'installation shared, avec configuration sans secret et politique de preuve. |

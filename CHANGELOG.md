@@ -1,5 +1,10 @@
 ## Unreleased
 
+## 2.1.8 - 2026-12-04
+
+- Automatise le démarrage contrôlé et la vérification de disponibilité de Langfuse local ou VPS.
+- Ne télécharge aucun compose distant et ne crée aucun secret automatiquement.
+
 ## 2.1.7 - 2026-12-04
 
 - Ajoute une commande de configuration Langfuse pour les projets déjà installés, sans réinitialisation.
