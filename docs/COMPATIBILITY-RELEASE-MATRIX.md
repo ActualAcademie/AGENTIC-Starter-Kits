@@ -10,6 +10,7 @@ Contrat vérifiable de la carte #924. Le contrôle exécutable est
 | Pause/reprise | oui | oui | oui | oui | Git Bash/WSL | obligatoire |
 | Désinstallation simulée | oui | oui | oui | oui | oui | obligatoire |
 | Désinstallation autorisée | oui | oui | oui | oui | oui | obligatoire |
+| Observabilité Langfuse | optionnelle | optionnelle | oui | local Docker ou VPS HTTPS | configuration sans secret | obligatoire si activée |
 
 Windows est supporté par Python et par les scripts `.sh` via Git Bash ou WSL.
 PowerShell natif n’est pas annoncé comme supporté par ces scripts.
