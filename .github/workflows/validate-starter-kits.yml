@@ -58,6 +58,9 @@ jobs:
       - name: Validate interactive questionnaire lock
         run: bash tests/test-questionnaire-lock.sh
 
+      - name: Validate Langfuse installation choices
+        run: bash tests/test-langfuse-installation.sh
+
       - name: Validate executable governance gates
         run: bash scripts/test-executable-gates.sh
 

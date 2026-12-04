@@ -45,7 +45,8 @@ bash install.sh \
   --mode shared \
   --target "/chemin/absolu/vers/mon-projet" \
   --briefs-root "$HOME/Documents/Projets/Cahier-des-Charges" \
-  --updates off
+  --updates off \
+  --langfuse local
 ```
 
 ## Installer Claude Code
@@ -56,7 +57,9 @@ bash install.sh \
   --mode shared \
   --target "/chemin/absolu/vers/mon-projet" \
   --briefs-root "$HOME/Documents/Projets/Cahier-des-Charges" \
-  --updates off
+  --updates off \
+  --langfuse vps \
+  --langfuse-url "https://langfuse.exemple.fr"
 ```
 
 L'installation interactive est également disponible :
@@ -66,6 +69,18 @@ bash install.sh
 ```
 
 Elle demande l'orchestrateur, le projet cible et le dossier commun des cahiers. `shared` est le seul mode accepté. Il ne faut pas copier manuellement `AGENTS.md`, `CLAUDE.md`, `.codex` ou `.claude`.
+
+## Choisir Langfuse
+
+L'installation interactive propose Langfuse désactivé, local ou VPS. En mode non interactif, utiliser `--langfuse off|local|vps`.
+
+- `local` prépare une configuration pour une instance Docker accessible sur `http://localhost:3000`.
+- `vps` exige une URL HTTPS existante et prépare uniquement la configuration du projet. Le kit ne se connecte pas au VPS, ne déploie rien et n'active aucun paiement.
+- `off` n'active aucune observabilité Langfuse.
+
+Le choix actif est inscrit sans secret dans `.workspace.toml` et `.agentic/observability/langfuse.toml`. Le modèle `langfuse.env.example` documente les clés publiques et secrètes. Le fichier réel `langfuse.env` doit rester local et ignoré par Git.
+
+Le déploiement local doit suivre le [Docker Compose officiel Langfuse](https://langfuse.com/self-hosting/deployment/docker-compose). Pour un VPS, utiliser TLS, des sauvegardes et une politique de rétention adaptées. Une présence de variables ne suffit pas à déclarer la télémétrie fonctionnelle : vérifier l'URL, l'authentification et une trace de test non sensible.
 
 ## Ce qui est installé dans le projet
 
