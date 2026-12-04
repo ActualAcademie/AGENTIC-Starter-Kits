@@ -1,5 +1,19 @@
 ## Unreleased
 
+## 2.1.6 - 2026-12-04
+
+- Ajoute le choix d'observabilité Langfuse désactivée, locale ou VPS à l'installation shared.
+- Génère une configuration non secrète et un exemple de variables sans exposer de clé.
+- Documente le déploiement Docker local, le VPS HTTPS, la rétention et la preuve de réception d'une trace.
+- Ajoute la politique Langfuse dans les distributions Codex et Claude.
+
+## 2.1.5 - 2026-12-03
+
+- Parallélise les demandes intermédiaires indépendantes sans suspendre le Goal principal.
+- Sérialise uniquement le lot en conflit et reprend automatiquement l action principale.
+- Ajoute un test CI dédié à cette orchestration.
+- Ajoute une récupération manuelle `workflow_dispatch` lorsque GitHub ne crée pas automatiquement le run PR.
+
 ## 2.1.4 - 2026-12-03
 
 - Empêche un message intermédiaire de faire disparaître un questionnaire interactif non résolu.

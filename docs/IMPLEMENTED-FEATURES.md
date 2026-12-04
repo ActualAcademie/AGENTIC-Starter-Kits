@@ -6,7 +6,22 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.4` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.6` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.6
+
+- Propose Langfuse comme observabilité optionnelle à l'installation.
+- Supporte le choix `off`, `local` ou `vps` dans l'installateur shared.
+- Génère une configuration non secrète, un exemple de variables et une documentation locale par projet.
+- Exige HTTPS pour une cible VPS et n'installe aucun service payant ni secret automatiquement.
+- Ajoute une politique Codex/Claude distinguant configuration, déploiement et preuve de fonctionnement.
+
+## Version 2.1.5
+
+- Parallélise les demandes intermédiaires indépendantes sans suspendre le Goal principal.
+- Sérialise uniquement le lot en conflit et reprend automatiquement l action principale.
+- Ajoute un test CI dédié à cette orchestration.
+- Ajoute une récupération manuelle `workflow_dispatch` lorsque GitHub ne crée pas automatiquement le run PR.
 
 ## Version 2.1.4
 

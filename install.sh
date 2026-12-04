@@ -22,7 +22,7 @@ title() {
 ensure_gitignore() {
   local gitignore="$target/.gitignore"
   touch "$gitignore"
-  local entries=("$hidden/" "$entry" ".context-manifest.tsv")
+  local entries=("$hidden/" "$entry" ".context-manifest.tsv" ".agentic/observability/*.env" ".agentic/observability/.env")
   for ignored_path in "${entries[@]}"; do
     if ! grep -Fqx "$ignored_path" "$gitignore"; then
       printf "%s\n" "$ignored_path" >> "$gitignore"
@@ -50,8 +50,8 @@ verify_update_workflow() {
     fail "Le workflow de mise à jour est ignoré par Git. Retirez cette règle avant de continuer."
   fi
 }
-usage() { printf "%b\n" "Usage : ./install.sh [--kit codex|claude] [--mode shared] [--target CHEMIN] [--briefs-root CHEMIN] [--updates off|dispatch|pr] [--force]"; }
-kit=""; mode="shared"; target=""; briefs_root=""; updates_mode=off; force=false
+usage() { printf "%b\n" "Usage : ./install.sh [--kit codex|claude] [--mode shared] [--target CHEMIN] [--briefs-root CHEMIN] [--updates off|dispatch|pr] [--langfuse off|local|vps] [--langfuse-url URL] [--force]"; }
+kit=""; mode="shared"; target=""; briefs_root=""; updates_mode=off; langfuse_mode=""; langfuse_url=""; force=false
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --kit) [ "$#" -ge 2 ] || fail "Valeur manquante pour --kit."; kit="$2"; shift 2 ;;
@@ -59,6 +59,8 @@ while [ "$#" -gt 0 ]; do
     --target) [ "$#" -ge 2 ] || fail "Valeur manquante pour --target."; target="$2"; shift 2 ;;
     --briefs-root) [ "$#" -ge 2 ] || fail "Valeur manquante pour --briefs-root."; briefs_root="$2"; shift 2 ;;
     --updates) [ "$#" -ge 2 ] || fail "Valeur manquante pour --updates."; updates_mode="$2"; shift 2 ;;
+    --langfuse) [ "$#" -ge 2 ] || fail "Valeur manquante pour --langfuse."; langfuse_mode="$2"; shift 2 ;;
+    --langfuse-url) [ "$#" -ge 2 ] || fail "URL Langfuse manquante."; langfuse_url="$2"; shift 2 ;;
     --force) force=true; shift ;;
     -h|--help) usage; exit 0 ;;
     *) fail "Option inconnue : $1" ;;
@@ -66,6 +68,7 @@ while [ "$#" -gt 0 ]; do
 done
 case "$mode" in shared) ;; *) fail "Le seul mode d'installation autorisé est shared." ;; esac
 case "$updates_mode" in off|dispatch|pr) ;; *) fail "Valeur --updates invalide : $updates_mode" ;; esac
+case "$langfuse_mode" in ""|off|local|vps) ;; *) fail "Valeur --langfuse invalide : $langfuse_mode" ;; esac
 title
 if [ -z "$kit" ] && [ -t 0 ]; then
   printf "%b\n" "${bold}Quel orchestrateur souhaitez-vous installer ?${reset}"
@@ -75,6 +78,29 @@ if [ -z "$kit" ] && [ -t 0 ]; then
 fi
 if [ -t 0 ]; then
   info "Installation partagée obligatoire : le socle universel sera centralisé et réutilisé par les projets."
+  if [ -z "$langfuse_mode" ]; then
+    printf "\n%b\n" "${bold}Observabilité Langfuse${reset}"
+    printf "  ${cyan}0${reset}) Désactivée\n  ${cyan}1${reset}) Instance locale Docker\n  ${cyan}2${reset}) Instance sur VPS\n\n  Votre choix [0] : "
+    read -r langfuse_choice
+    case "${langfuse_choice:-0}" in
+      0) langfuse_mode=off ;;
+      1) langfuse_mode=local ;;
+      2) langfuse_mode=vps ;;
+      *) fail "Choix Langfuse invalide." ;;
+    esac
+  fi
+fi
+langfuse_mode="${langfuse_mode:-off}"
+if [ "$langfuse_mode" = "local" ]; then
+  langfuse_url="${langfuse_url:-${LANGFUSE_BASE_URL:-http://localhost:3000}}"
+elif [ "$langfuse_mode" = "vps" ]; then
+  langfuse_url="${langfuse_url:-${LANGFUSE_BASE_URL:-}}"
+  if [ -z "$langfuse_url" ] && [ -t 0 ]; then
+    printf "  URL publique Langfuse VPS (https://...) : "
+    read -r langfuse_url
+  fi
+  [ -n "$langfuse_url" ] || fail "Une URL publique est obligatoire pour Langfuse VPS."
+  case "$langfuse_url" in https://*) ;; *) fail "L'URL Langfuse VPS doit utiliser HTTPS." ;; esac
 fi
 case "$kit" in
   codex) source_dir=starter-kit-codex; entry=AGENTS.md; hidden=.codex; label="Codex" ;;
@@ -212,6 +238,7 @@ if [ "$force" != true ] && { [ -e "$target/$entry" ] || [ -e "$target/$hidden" ]
 fi
 printf "\n%b\n" "${bold}Résumé de l’installation${reset}"
 printf "  Orchestrateur : %s\n  Distribution  : %s\n  Projet cible  : %s\n\n" "$label" "$mode" "$target"
+printf "  Langfuse      : %s%s\n\n" "$langfuse_mode" "${langfuse_url:+ ($langfuse_url)}"
 if [ -t 0 ]; then
   printf "Continuer l’installation ? [O/n] : "
   read -r confirm
@@ -271,8 +298,45 @@ kit_mode = "shared"
 kit_home = "$shared_root"
 briefs_home = "$briefs_root"
 update_channel = "stable"
+
+[observability]
+provider = "$([ "$langfuse_mode" = "off" ] && printf 'none' || printf 'langfuse')"
+deployment = "$langfuse_mode"
+base_url = "$langfuse_url"
+configuration_file = ".agentic/observability/langfuse.toml"
+secrets_file = ".agentic/observability/langfuse.env"
 EOF
 ensure_gitignore
+if [ "$langfuse_mode" != "off" ]; then
+  observability_dir="$target/.agentic/observability"
+  mkdir -p "$observability_dir"
+  cat > "$observability_dir/langfuse.toml" <<EOF
+# Configuration non secrète générée par Agentic Starter Kits.
+provider = "langfuse"
+deployment = "$langfuse_mode"
+base_url = "$langfuse_url"
+compose_source = "https://langfuse.com/self-hosting/deployment/docker-compose"
+secrets_file = "langfuse.env"
+EOF
+  cat > "$observability_dir/langfuse.env.example" <<'EOF'
+# Ne jamais committer ce fichier avec des valeurs réelles.
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_HOST=
+EOF
+  cat > "$observability_dir/README.md" <<EOF
+# Observabilité Langfuse
+
+Déploiement choisi à l'installation : $langfuse_mode.
+
+URL configurée : $langfuse_url
+
+Le fichier langfuse.env est local et ignoré par Git. Copiez langfuse.env.example, renseignez les clés du projet Langfuse et branchez ces variables au SDK ou à l'intégration du projet.
+
+Pour une instance locale, utilisez Docker Compose selon la documentation officielle Langfuse. Pour une instance VPS, utilisez une URL HTTPS protégée par TLS, sauvegardes et accès restreint. Le kit ne déploie pas de VPS et n'active aucun paiement.
+EOF
+  success "Configuration Langfuse $langfuse_mode créée dans $observability_dir"
+fi
 brief_archive="$briefs_root/$project_name/cahier-des-charges.md"
 mkdir -p "$(dirname "$brief_archive")"
 if [ ! -e "$brief_archive" ]; then
