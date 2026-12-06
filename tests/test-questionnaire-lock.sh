@@ -9,8 +9,8 @@ for kit in codex claude; do
   bash -n "$request"
   grep -Fq 'exit 4' "$request"
   grep -Fq 'INPUT-LOCK: waiting-for-user' "$request"
-  grep -Fq 'aucun message, outil ou nouvelle question' "$policy"
-  grep -Fq 'La demande reste persistée' "$policy"
+  grep -Fq 'la lecture seule autorisée' "$policy" || grep -Fq 'lectures indépendantes restent autorisées' "$policy"
+  grep -Fq 'La demande existante' "$policy" || grep -Fq 'Une demande déjà en attente' "$policy"
 done
 bash tests/test-interactive-response.sh
 echo 'Verrou de questionnaire interactif Codex/Claude: OK'

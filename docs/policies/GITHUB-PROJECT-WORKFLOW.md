@@ -1,11 +1,13 @@
 # Convention GitHub Projects
 
-Les projets GitHub utilisent une vue Kanban avec quatre colonnes, dans cet ordre
+Les projets GitHub utilisent une vue Kanban avec quatre colonnes, dans cet ordre :
 
 1. `Backlog` pour les cartes prévues mais non commencées.
 2. `In progress` pour les cartes en cours d'exécution.
 3. `Review` pour les cartes techniquement réalisées, mais dont les tests, les preuves, la documentation ou la relecture restent à valider.
 4. `Done` pour les cartes entièrement vérifiées, documentées et livrées selon leur Definition of Done.
+
+Conserver le champ `Status` natif. Quand les options et couleurs le permettent, `Review` est rouge et `Done` violet. Ne pas modifier le nom du champ ni ses options par défaut sans demande explicite.
 
 Une carte ne doit passer dans `Done` qu'après relecture de la checklist, vérification des preuves et confirmation de la livraison attendue.
 
@@ -32,7 +34,7 @@ Le champ `Priority` complète le statut sans le remplacer. Il indique l'importan
 
 Une carte doit avoir une priorité avant son passage dans `In progress`. Une priorité ne justifie jamais de contourner l'ordre des dépendances, les tests ou la Definition of Done.
 
-Le statut décrit l'avancement. La priorité décrit l'importance. Les deux champs doivent rester renseignés séparément.
+Le statut décrit l'avancement. La priorité décrit l'importance. Les deux champs restent séparés. Les options de `Status` suivent l'ordre `Backlog`, `In progress`, `Review`, `Done`; le contenu des Issues et des cartes reste en français.
 
 ## Étiquettes
 

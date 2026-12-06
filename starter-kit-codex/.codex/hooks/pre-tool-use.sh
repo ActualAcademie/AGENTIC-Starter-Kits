@@ -10,6 +10,12 @@ fi
 tool_name="$(printf '%s' "$input" | jq -r '.tool_name // empty')"
 # Accept all supported event layouts emitted by Codex.
 command_text="$(printf '%s' "$input" | jq -r '.command // .cmd // .arguments.command // .arguments.cmd // .tool_input.command // .tool_input.cmd // empty')"
+is_read_only_independent() {
+  case "$1" in Read|Glob|Grep|Search|LS) return 0 ;; esac
+  case "$1" in Bash|exec_command|ExecCommand) ;; *) return 1 ;; esac
+  case "$2" in *';'*|*'|'*|*'&'*|*'$('*|*'`'*|*'>'*|*'<'*|*$'\n'*|*'--output'*|*'--pre'*) return 1 ;; esac
+  [[ "$2" =~ ^(pwd|ls|cat|head|tail|grep|rg|git[[:space:]]+(status|log|show|branch|rev-parse))[[:space:]] ]]
+}
 if [ -x "$config/scripts/is-recovery-command.sh" ] && bash "$config/scripts/is-recovery-command.sh" "$tool_name" "$command_text"; then
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Commande de récupération autorisée pour réparer l’état sans contourner les contrôles de livraison."}}\n'
   exit 0
@@ -35,6 +41,10 @@ if [ ! -f "$config/.session-kit-validated" ]; then
       required_action="$(sed -n 's/^- required_action_status: //p' "$config/RUNTIME-STATE.md" | head -1)"
       if [ "$request_id" = "none" ] || [ "$required_action" != "pending" ]; then
         printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Aucun input utilisateur en attente; reprise autorisée malgré l’état waiting-for-user résiduel."}}\n'
+        exit 0
+      fi
+      if is_read_only_independent "$tool_name" "$command_text"; then
+        printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Question %s en attente. Lecture seule autorisée pour les tâches indépendantes; aucune modification, décision ou livraison dépendante avant réponse."}}\n' "$request_id"
         exit 0
       fi
       printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Question utilisateur en attente (%s). Exécuter immédiatement bash .codex/scripts/resolve-user-input.sh %s <reponse>, puis reprendre next_action."}}\n' "$request_id" "$request_id"
@@ -68,11 +78,19 @@ if [ "$execution" = "waiting-for-user" ] || [ "$session" = "waiting-for-user" ];
     printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Aucun input utilisateur en attente; reprise autorisée malgré l’état waiting-for-user résiduel."}}\n'
     exit 0
   fi
+  if is_read_only_independent "$tool" "$command_text"; then
+    printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"Question %s en attente. Lecture seule autorisée pour les tâches indépendantes; aucune modification, décision ou livraison dépendante avant réponse."}}\n' "$request_id"
+    exit 0
+  fi
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Question utilisateur en attente (%s). Exécuter immédiatement bash .codex/scripts/resolve-user-input.sh %s <reponse>, puis reprendre next_action."}}\n' "$request_id" "$request_id"
   exit 0
 fi
 case "$tool" in
   Bash|apply_patch|Edit|Write|Agent)
+    if [ "$execution" = "paused" ]; then
+      printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"L’exécution est explicitement en pause par l’utilisateur. Attendre une reprise explicite avant toute mutation."}}\n'
+      exit 0
+    fi
     terminal_without_goal=false
     if [[ "$execution" == "complete" && "$goal" == "none" && "$session" == "completed" ]]; then
       terminal_without_goal=true

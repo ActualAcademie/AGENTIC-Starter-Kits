@@ -41,7 +41,8 @@ for kit in codex claude; do
   perl -0pi -e 's/^- native_goal_status:.*$/- native_goal_status: unavailable/m; s/^- native_goal_id:.*$/- native_goal_id: active-goal-test/m; s/^- goal_status:.*$/- goal_status: active/m; s/^- next_action:.*$/- next_action: /m' "$project/$hidden/RUNTIME-STATE.md"
   bash "$project/$hidden/scripts/normalize-runtime-state.sh" "$project/$hidden/RUNTIME-STATE.md" >/dev/null
   (cd "$project" && bash "$hidden/scripts/reconcile-runtime.sh") >/dev/null
-  grep -q '^- native_goal_status: active$' "$project/$hidden/RUNTIME-STATE.md"
+  grep -q '^- native_goal_status: unavailable$' "$project/$hidden/RUNTIME-STATE.md"
+  grep -q '^- goal_execution_mode: local-fallback$' "$project/$hidden/RUNTIME-STATE.md"
   grep -q '^- execution_status: running$' "$project/$hidden/RUNTIME-STATE.md"
   grep -q '^- next_action: resume-after-runtime-reconciliation$' "$project/$hidden/RUNTIME-STATE.md"
 done

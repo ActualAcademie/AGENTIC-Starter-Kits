@@ -144,7 +144,7 @@ Les règles de rétention doivent préciser : données conservées, durée, supp
 
 ## 12. Git, CI et releases
 
-Le flux obligatoire est : branche de travail depuis `dev` ou `develop`, PR vers la branche d'intégration, validation, puis PR finale vers `main`. Aucun push direct vers `main`.
+Le flux obligatoire est : une branche de travail par carte ou fonctionnalité, puis une PR unique vers la branche d'intégration lorsque la carte est terminée. Tous les contrôles CI requis doivent être terminés et verts avant fusion dans `dev` ou `develop`. La promotion vers `main` est une livraison distincte et exige une demande explicite de l'utilisateur, suivie d'une PR dont tous les contrôles CI requis sont terminés et verts. Aucun push direct vers une branche protégée.
 
 Chaque changement du kit doit mettre à jour la version, les deux kits, les README, la carte de documentation et le changelog. Les tests de parité doivent vérifier inventaires, politiques, scripts, modèles runtime et comportements des garde-fous.
 
@@ -181,7 +181,7 @@ Le cahier des charges est accepté uniquement si les scénarios suivants passent
 - documentation des limites entre kit local et orchestrateur distant ;
 - rapport d'audit avec sources et preuves ;
 - release versionnée et changelog ;
-- PR d'intégration puis PR de promotion vers `main`.
+- PR vers la branche d'intégration; PR de promotion vers `main` uniquement après demande explicite.
 
 ## 15. Priorisation
 
@@ -203,7 +203,9 @@ Les kits sont déclarés conformes uniquement lorsque tous les P0 sont implémen
 
 ## 17. État d'implémentation du dépôt
 
-À la version 1.12.0, le dépôt fournit :
+Cette liste est une photographie historique de la version 1.12.0, datée du 26 septembre 2026. Elle ne décrit pas l'état actuel du dépôt. Pour connaître les fonctionnalités réellement présentes, consulter [l'inventaire d'implémentation](docs/IMPLEMENTED-FEATURES.md), les validations exécutables et les manifests de version.
+
+À la version 1.12.0, le dépôt fournissait :
 
 - l'état runtime étendu dans les deux kits ;
 - le garde avant réponse avec contrôle des actions requises, du budget, de la session, du dernier tour, des outils et de l'environnement ;

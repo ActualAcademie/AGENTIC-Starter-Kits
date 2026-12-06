@@ -35,6 +35,19 @@ Le mode `intake-fast` s'arrête après `deliver` de l'onboarding. Le mode `featu
 
 Cette politique réduit la durée et le nombre d'appels sans supprimer les contrôles obligatoires.
 
+## Priorité au délai de livraison
+
+Le critère d'efficacité est le temps écoulé jusqu'à une livraison correcte, pas le nombre de rapports, d'étapes ou de contrôles produits. Le Coordinateur choisit le plus petit processus qui prouve les critères de la demande.
+
+- `quick-fix`: corriger directement, lancer les vérifications ciblées, livrer.
+- `feature`: réaliser le périmètre complet, tester les comportements concernés, effectuer une validation finale proportionnée.
+- `global-feature`: paralléliser uniquement les lots réellement indépendants, puis effectuer une seule vérification consolidée du résultat intégré.
+- `audit`: seul mode qui déclenche par défaut une matrice et une revue exhaustives.
+
+Pour une création ou refonte frontend, le responsive de base est implémenté en même temps que les écrans. Les audits visuels et responsive exhaustifs ont lieu une fois à la fin du lot ou sur demande. Ils ne créent pas une porte d'approbation par écran. En cas d'écart, regrouper les corrections puis ne revérifier que les routes, états et viewports touchés, sauf preuve devenue périmée.
+
+Ne relire que les instructions applicables au rôle et au périmètre. Un agent ne parcourt pas tout le dépôt ni tous les rapports historiques lorsqu'un brief, un manifeste de contexte et les fichiers touchés suffisent. Les documents déjà conformes sont réutilisés, pas réécrits pour chaque carte.
+
 ## Plan unique par carte ou feature
 
 Chaque work item déclare un mode d'exécution : `quick-fix` pour une correction ciblée, `feature` pour une fonctionnalité complète, ou `audit` pour une revue exhaustive. Le mode `quick-fix` utilise l'agent de domaine et les contrôles ciblés. Le mode `feature` ajoute les tests fonctionnels et une validation finale groupée. Le mode `audit` active les agents de revue et la matrice complète. Aucun mode ne doit déclencher automatiquement un audit exhaustif pour une modification ciblée.

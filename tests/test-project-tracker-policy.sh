@@ -8,7 +8,7 @@ for policy in "$root/starter-kit-codex/.codex/policies/PROJECT-TRACKER-VISUAL-SY
   rg -q 'convertir les brouillons déjà terminés en Issues' "$policy"
   rg -q 'Pour une carte terminée' "$policy"
   rg -q 'rubriques Markdown explicites' "$policy"
-  rg -q 'Todo.*In Progress.*Done' "$policy"
+  rg -q 'Backlog.*In progress.*Review.*Done' "$policy"
   rg -q 'MVP-001.*POST-MVP-001' "$policy"
   rg -q 'Fonctionnalité.*Anomalie.*Sécurité' "$policy"
   rg -q 'connecteur en lecture-écriture' "$policy"

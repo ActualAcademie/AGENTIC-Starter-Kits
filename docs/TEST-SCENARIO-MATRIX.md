@@ -1,53 +1,90 @@
-# Matrice de scénarios des kits
+# Matrice des scénarios de validation
 
-Cette matrice définit les parcours à rejouer dans un projet temporaire avant toute promotion vers `dev` ou `main`. Un scénario est validé uniquement avec un résultat observable, une commande reproductible et une preuve conservée dans la sortie CI.
+Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle sépare les contrats vérifiables en CI, les essais dans un projet temporaire et les intégrations réelles. Elle ne prétend pas qu'un scénario a été exécuté : le rapport de CI et les artefacts associés en donnent la preuve.
 
-| Domaine | Scénario nominal obligatoire | Preuve attendue | Exécuté par |
+## Comment lire la matrice
+
+- **CI** : vérification automatisée sans service externe.
+- **Sandbox** : exécution dans un projet temporaire isolé, sans données réelles.
+- **Conditionnel** : essai réel uniquement si le projet active ce fournisseur ou si le changement touche cette intégration.
+- Un scénario externe non exécuté est `not-executed`, jamais `passed`. Il ne bloque une livraison que si l'intégration est activée, modifiée ou nécessaire à la Definition of Done.
+
+## Installation et initialisation
+
+| Scénario | Résultat attendu | Niveau | Preuve |
 |---|---|---|---|
-| Initialisation | Nouveau projet avec cahier accepté | profil, conception et état créés | sandbox |
-| Initialisation | Projet existant avec audit complet | cartes d’audit et couverture de conception | sandbox dynamique |
-| Initialisation | Cahier incomplet | arrêt avant code et question consolidée | sandbox |
-| Initialisation | Projet existant interrompu avant livraison | reprise du Goal et refus de clôture prématurée | sandbox dynamique |
-| Conception | Documents incomplets | porte de conception bloquante | sandbox |
-| Trello | Tableau neuf | listes ordonnées et labels nommés | sandbox |
-| Trello | Carte explicitement demandée | création sans confirmation redondante | sandbox |
-| Trello | Carte multi-checks | description, labels, checklist et preuve | sandbox |
-| Trello | Connecteur d’écriture indisponible | complément navigateur puis relecture | sandbox |
-| Trello | Séquence `01`, `02`, `03` | aucune carte suivante lancée hors ordre | sandbox |
-| Goal | Carte à un check | Goal actif avant le premier check | sandbox |
-| Goal | Carte multi-lots | plan d’agents inscrit avant action | sandbox |
-| Hooks | Première initialisation | message de revue et approbation requise avant développement | sandbox |
-| Hooks | Rapport initial sans approbation | la réponse demande explicitement `/hooks` et interdit l action produit avant preuve | sandbox |
-| Hooks | Hook non approuvé ou modifié | avertissement et nouvelle revue obligatoire | documentation officielle |
-| Hooks | Outil d’écriture sans Goal | refus `PreToolUse` observable | sandbox |
-| Hooks | Permission API, branche protégée ou commande destructive | refus `PermissionRequest` observable | sandbox |
-| Hooks | Résultat d’outil | événement `PostToolUse` journalisé | sandbox |
-| Hooks | Sous-agent démarré puis arrêté | identifiant et livrable enregistrés | sandbox |
-| Hooks | Réponse prématurée | continuation par `Stop` | sandbox |
-| Délégation | Lots sans chevauchement | agents, fichiers et preuves attribués | sandbox |
-| Délégation | Lots avec fichier partagé | mode séquentiel justifié | sandbox |
-| Reprise | Goal en attente CI | état waiting et reprise automatique | sandbox |
-| Reprise | Goal marqué blocked par erreur | réconciliation locale puis next action | sandbox |
-| Reprise | Deux tours sans résolution | changement d’approche obligatoire | sandbox |
-| Outils | Outil absent du PATH | recherche multi-emplacements | sandbox |
-| Outils | Outil gratuit manquant | installation provisoire et test | sandbox |
-| GitFlow | Branche de travail | commits sans PR prématurée | sandbox |
-| GitFlow | Carte terminée | PR unique vers `dev` | sandbox |
-| GitFlow | Promotion | PR unique `dev` vers `main` | sandbox |
-| CI | Push de branche de travail | aucun workflow coûteux non prévu | sandbox |
-| CI | PR d’intégration | contrôles complets et concurrence | sandbox |
-| CI | PR vers `dev` | workflow déclenché et contrôles visibles | sandbox |
-| Versionnement | Mise à jour du kit | VERSION, changelog et historique alignés | sandbox |
-| Documentation | Livraison d’une feature | README et docs de conception synchronisés | sandbox |
-| Navigateur | Validation externe terminée | onglets et session fermés | sandbox |
-| Sécurité | Secret ou donnée sensible détecté | arrêt et absence de fuite | sandbox |
-| Périmètre | Besoin non prévu | hors périmètre, aucun check ajouté | sandbox |
-| Livraison | Goal complet | garde avant réponse acceptée | sandbox |
+| Nouveau projet, installation Codex `shared` | Un registre commun, des liens valides, un manifeste cohérent et un contexte local initialisé | Sandbox | Sortie de l'installateur, diagnostic et inspection des liens |
+| Nouveau projet, installation Claude `shared` | Même contrat d'installation et de diagnostic que Codex | Sandbox | Sortie de l'installateur, diagnostic et inspection des liens |
+| Installation répétée du même projet | Opération idempotente, aucune perte de contexte | Sandbox | Comparaison avant/après des fichiers locaux |
+| Projet existant avec changements locaux | Les changements et documents existants sont préservés | Sandbox | Diff avant/après et inventaire des fichiers |
+| Cahier accepté déjà présent | Le cahier est réutilisé sans réinitialiser le projet | Sandbox | Statut, provenance et empreinte du document |
+| Cahier absent ou incomplet | L'agent demande ou reconstitue selon la demande explicite, sans implémenter prématurément | CI + Sandbox | État runtime et réponse attendue |
+| Git ignore et fichiers locaux | États internes non publiés; seuls les fichiers de projet prévus sont suivis | Sandbox | `git status`, `git check-ignore` et liste des fichiers suivis |
 
-## Tests d'intégration réels
+## Mise à jour et reprise
 
-`scripts/test-integration-preflight.sh` exécute un test non destructif de worktrees et de détection de `.git/index.lock`. Il affiche séparément `not-executed` pour Trello, l'orchestrateur et le navigateur tant que les connecteurs de test ne sont pas explicitement activés. Une valeur `not-executed` ne constitue jamais une réussite d'intégration.
+| Scénario | Résultat attendu | Niveau | Preuve |
+|---|---|---|---|
+| Kit déjà à jour | Pas de copie inutile; version et empreintes cohérentes | CI + Sandbox | Résultat du synchroniseur |
+| Nouvelle version disponible | Sauvegarde sûre, mise à jour atomique et reprise du contexte local | Sandbox | Versions avant/après et diff du kit |
+| Réseau indisponible ou délai dépassé | Fallback local borné, diagnostic causal, aucun verrou permanent | CI + Sandbox | Code de sortie, journal et état du verrou |
+| Deux conversations démarrent ensemble | Sessions séparées; synchronisation protégée contre les collisions | Sandbox | Identifiants de session et résultat des verrous |
+| Runtime absent, incomplet ou contenant des clés dupliquées | Bootstrap/réconciliation récupérable sans boucle auto-bloquante ni perte du Goal | CI + Sandbox | État normalisé et tests de transition |
+| Réponse interactive reçue | Réponse conservée jusqu'à résolution; les messages intermédiaires ne l'effacent pas | CI + Sandbox | Identifiant de demande et état après reprise |
 
-## Règle de promotion
+## Routage, Goals et agents
 
-Une ligne non exécutée, non prouvée ou en échec interdit la promotion. Les scénarios statiques vérifient la présence des règles ; les scénarios dynamiques doivent exécuter les scripts dans un projet temporaire isolé. Les intégrations externes sont testées avec des adaptateurs simulés et ne doivent jamais utiliser un tableau ou un dépôt de production.
+| Scénario | Résultat attendu | Niveau | Preuve |
+|---|---|---|---|
+| Demande exigeant plusieurs étapes | Goal initialisé avant les actions et prochaine action observable | CI + Sandbox | État natif disponible et runtime local |
+| Carte avec un ou plusieurs critères | Goal associé avant le premier critère; suivi selon le tracker choisi | CI + Sandbox | État du Goal et élément de suivi |
+| Tâches spécialisées indépendantes | Agents spécialisés effectivement créés, avec identifiants, périmètres distincts et rapports | Sandbox | Événements de création et rapports validés |
+| Plusieurs agents susceptibles d'aider | Délégation parallèle seulement si les écritures sont isolées; intégrateur unique pour Git | CI + Sandbox | Affectations, chemins et vérification de non-chevauchement |
+| Refonte multi-écrans | Un plan synthétique, implémentation du lot complet avec responsive, puis une passe Playwright consolidée sans validation par page | CI + Sandbox | Nombre de passes, routes et viewports dans le rapport |
+| Correction CSS localisée | Contrôles ciblés seulement; aucun rebuild Docker ni audit responsive complet sans nécessité démontrée | CI + Sandbox | Commandes lancées, SHA et delta vérifié |
+| Correction après passe finale | Une correction groupée, puis revalidation uniquement des routes, états et viewports affectés | CI + Sandbox | Diff avant/après et preuve de delta |
+| Agent hors de son rôle | Le contrat bloque la substitution de rôle et demande une restitution au spécialiste approprié | CI + Sandbox | Rapport de violation et état de tâche |
+| Agent termine sans chemin de rapport dans l'événement | Le rapport est retrouvé par identifiant ou chemin assigné, validé, puis associé à l'agent | CI + Sandbox | Résultat du validateur de rapport |
+| Agent ou outil indisponible | Diagnostic multi-voies, réparation ou alternative, puis poursuite des tâches indépendantes | CI + Sandbox | Journal des tentatives et action suivante |
+
+## Travail et suivi de projet
+
+| Scénario | Résultat attendu | Niveau | Preuve |
+|---|---|---|---|
+| Suivi local choisi | Work items ordonnés et conservés dans le projet sans service distant | Sandbox | Fichiers et dépendances |
+| GitHub Projects choisi | Issues, colonnes, priorités et étiquettes conformes à la convention commune | Conditionnel | Relecture API du Project ou du navigateur autorisé |
+| Trello choisi | Listes, cartes, étiquettes nommées, descriptions et checklists relues après écriture | Conditionnel | Relecture via connecteur; navigateur seulement en complément |
+| Création d'un item demandée | Création sans confirmation redondante, contenu détaillé et classification justifiée | CI + Conditionnel | Item distant ou local relu |
+| Ordre et dépendances | L'agent commence le premier item prêt et ne saute pas une dépendance | CI + Sandbox | Séquence, statuts et dépendances observés |
+| Périmètre du cahier | Aucun critère ou item n'est ajouté pour une fonction non prévue | CI + Sandbox | Comparaison au périmètre et aux décisions |
+| Passage à terminé | Tous les critères, preuves, docs requises et livraison sont vérifiés | CI + Conditionnel | Checklist relue et état final |
+
+## Hooks, qualité et livraison
+
+| Scénario | Résultat attendu | Niveau | Preuve |
+|---|---|---|---|
+| Première installation avec hooks déjà approuvés | La preuve est vérifiée et l'agent continue sans demander une approbation déjà acquise | Sandbox | État natif observable et résultat du démarrage |
+| Hooks nouveaux ou modifiés | Demande de revue native claire avant les actions concernées | Conditionnel | Écran ou événement d'approbation |
+| Outil d'écriture avant bootstrap | Refus ciblé; commandes de réparation nécessaires restent autorisées | CI + Sandbox | Codes de sortie et transitions |
+| Garde de réponse en état non terminal | La réponse prématurée est refusée et la prochaine action est conservée | CI + Sandbox | Résultat du garde et runtime |
+| Erreur de lint dans un fichier ouvert | Vérification du lint concerné et correction avant de poursuivre le changement | CI + Sandbox | Rapport du linter |
+| Branche de travail | Aucun push direct vers la branche protégée et aucune PR avant la fin de la carte | CI + Sandbox | Historique Git et règles de cadence |
+| PR vers la branche d'intégration | Une PR unique après la Definition of Done; la CI complète doit être terminée et verte avant fusion | Conditionnel | PR, checks terminaux et SHA intégré |
+| Promotion vers `main` | Seulement après demande humaine explicite et CI verte complète | Conditionnel | Autorisation, PR, checks et SHA distant |
+| Nettoyage après fusion | Branche supprimée localement et à distance après vérification de la fusion | Sandbox + Conditionnel | Références locales/distantes absentes |
+
+## Intégrations optionnelles
+
+| Intégration | Essai requis lorsque | Résultat attendu |
+|---|---|---|
+| GitHub | Le suivi GitHub est choisi ou la livraison en dépend | Accès, lecture et écritures autorisées vérifiés; aucun résultat inventé |
+| GitHub Actions | Un workflow est créé ou modifié | Le coût et la visibilité respectent la politique; tous les checks requis sont observés |
+| Langfuse | Langfuse est activé ou sa configuration change | Une trace non sensible est reçue; l'absence de clés ou d'instance reste explicitement non activée |
+| Trello | Trello est choisi ou une carte est modifiée | Écriture puis relecture complète; connecteur prioritaire et navigateur en complément |
+| Navigateur | Le projet ou la preuve exige une interaction web | Réutilisation de la session autorisée, tâches bornées et fermeture propre après l'usage |
+
+Les connecteurs externes ne doivent jamais écrire dans des comptes de production pour une simple simulation. Utiliser des adaptateurs simulés pour les tests automatisés et réserver les vérifications réelles aux intégrations explicitement actives.
+
+## Règle de validation
+
+Une livraison ne passe que lorsque tous les contrôles requis par le changement et le projet sont terminés et verts. Les scénarios conditionnels non applicables sont marqués avec une justification; ils ne sont ni présentés comme exécutés ni traités comme des échecs. Un contrôle requis qui est en attente, bloqué ou en échec interdit la fusion. Une revue complète de conception, de responsive ou de performance reste réservée à une carte dédiée ou à une demande explicite, conformément à la politique d'efficacité d'exécution.
