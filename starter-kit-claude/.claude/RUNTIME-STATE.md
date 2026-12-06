@@ -20,6 +20,7 @@
 - max_attempts: 3
 - redundant_confirmation_requested: no
 - goal_status: none
+- goal_execution_mode: local-fallback
 - work_item_mode: quick-fix
 - exhaustive_audit_required: no
 - goal_objective: [[A_COMPLETER]]
@@ -30,6 +31,7 @@
 - goal_session_id: none
 <!-- native_goal_status accepts active, unavailable, complete, blocked, budget-limited, paused -->
 - native_goal_status: unavailable
+- native_goal_pause_origin: unknown
 - native_goal_id: none
 - native_goal_evidence: [[A_COMPLETER]]
 - native_goal_blocked_condition: none
@@ -49,6 +51,12 @@
 - last_persisted_item_id: none
 - reconnect_attempts: 0
 - pending_request_id: none
+- pending_request_key: none
+- pending_request_delivery_status: not-required
+- pending_request_delivery_evidence: none
+- pending_request_created_at: none
+- pending_request_choice_labels: none
+- last_resolved_request_id: none
 - pending_turn_id: none
 - environment_status: not-required
 - environment_shutdown_status: not-required

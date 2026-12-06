@@ -14,10 +14,10 @@ L'initialisation est livrée lorsque le cahier, les documents de conception, la 
 2. Mettre à jour `.gitignore` avant toute copie ou modification locale du kit. Dans un projet consommateur, `.codex/` et les états runtime restent ignorés et ne peuvent jamais être ajoutés avec `git add -f`.
 3. Créer ou reprendre le Goal d’initialisation avant la première action observable.
 4. Compléter le profil et les documents de conception sans inventer une technologie ou une obligation.
-5. Si Trello est activé, créer ou remettre en conformité les listes, labels nommés, cartes, numéros, dépendances, descriptions et checklists.
-6. Relire réellement chaque carte et enregistrer le nombre, l’ordre, la liste, les labels, la description et les checks observés. Un fichier local décrivant Trello ne constitue pas une preuve Trello.
+5. Appliquer le gestionnaire de suivi choisi dans le profil. Pour un suivi distant, créer ou remettre en conformité ses colonnes ou listes, étiquettes, éléments, numéros, dépendances, descriptions et critères. Pour un suivi local, créer les work items équivalents dans le dépôt.
+6. Relire chaque work item après création. Pour un suivi distant, vérifier les données réellement enregistrées par le connecteur ou le navigateur autorisé; un fichier local ne prouve pas une écriture distante.
 7. Pour un projet existant, effectuer uniquement un inventaire rapide des écarts visibles dans code, architecture, données, sécurité, UX, accessibilité, tests, documentation, CI, exploitation et risques. Chaque piste applicable devient une carte d'audit dédiée ; ne pas résoudre ni approfondir ces écarts pendant l'initialisation.
-7 bis. Construire une matrice de couverture cahier → conception → carte locale → carte distante. Vérifier le nombre, les identifiants, les phases MVP/Post-MVP, les dépendances, les étiquettes, les descriptions, les checklists et les preuves de relecture pour chaque carte. Un fichier local ou un tableau partiellement synchronisé ne constitue jamais une preuve de création complète ; tant que la comparaison distante n'est pas vérifiée, `trello_sync_status` reste `syncing` ou `needs-review` et l'initialisation ne peut pas être déclarée terminée.
+7 bis. Construire une matrice de couverture cahier → conception → work item local → élément distant, si le suivi distant est choisi. Vérifier les nombres, identifiants, phases MVP/Post-MVP, dépendances, étiquettes, descriptions, critères et preuves. Tant que la comparaison distante n'est pas vérifiée, le statut de synchronisation du gestionnaire choisi reste ouvert et l'initialisation ne peut pas être déclarée terminée.
 8. Inscrire dans le Goal le plan d’agents et les lots de l'onboarding. Les agents d'implémentation et les audits détaillés ne sont pas lancés pendant cette phase ; un agent de conception peut seulement vérifier la complétude des documents.
 9. Créer la branche d’onboarding, committer seulement les artefacts autorisés, pousser, ouvrir la PR vers `dev`, vérifier son état et ses contrôles, puis relire la branche distante.
 
@@ -29,7 +29,7 @@ Une page GitHub ouverte, un formulaire prérempli ou une PR seulement préparée
 
 ## États interdits
 
-- `complete` ou « onboarding terminé » si Trello est seulement préparé localement, si une carte, un label ou une checklist reste non relu, si la PR vers `dev` n’est pas créée et vérifiée, ou si une action autonome reste ouverte.
+- `complete` ou « onboarding terminé » si un suivi distant choisi est seulement préparé localement, si un work item, une étiquette ou un critère reste non relu, si la PR vers `dev` n’est pas créée et vérifiée, ou si une action autonome reste ouverte.
 - `needs-review` pour masquer une action autonome, une reconnexion, une installation d’outil gratuit, une relecture ou une correction encore réalisable.
 - `blocked` sans preuve du blocage réel, alternatives essayées et tâches indépendantes terminées.
 - « synchronisation indisponible » sans avoir vérifié connecteur, navigateur existant, CLI, PATH, extensions et alternative documentée.

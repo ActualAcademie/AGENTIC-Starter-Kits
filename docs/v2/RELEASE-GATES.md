@@ -1,18 +1,22 @@
-# Portes de release Agentic 2.0
+# Portes de release de la génération 2.x
 
-Une release 2.0 est refusée si une porte est absente, indirecte ou non vérifiée.
+La génération 2.x est promouvable lorsque les portes applicables sont prouvées sur le diff et le SHA concernés.
 
-- Matrice 1.x vers 2.0 complète.
-- Dry-run et migration fixture réussis.
-- Rollback testé sur erreur et interruption.
-- Runtime canonique et reprise idempotente vérifiés.
-- Agents spécialisés réellement créés, affectés et rapportés.
-- Contrat de modèle et capacité vérifié.
-- Outils shared disponibles sur les plateformes supportées.
-- Rapports anonymisés, dédupliqués et auto-corrigés.
-- Scénarios de chaos et de reprise réussis.
-- Documentation canonique et versionnement cohérents.
-- Audit complet uniquement si la carte d audit ou l utilisateur le demande.
-- CI complète verte sur le SHA livré.
-- PR unique fusionnée vers `dev`.
-- Promotion vers `main` laissée à une demande humaine.
+## Avant la PR vers `dev`
+
+- Les contrats de migration, runtime, installation partagée et désinstallation passent leurs contrôles automatisés.
+- Les affectations et rapports des agents sont réels et correspondent aux tâches effectuées.
+- Les tests de reprise, d'isolation, d'auto-réparation et d'observabilité touchés par le changement sont exécutés.
+- Les deux kits sont cohérents; les documents canoniques, README, changelog et historique sont à jour.
+- La CI requise pour la PR est terminée et verte avant toute fusion.
+
+## Avant une promotion vers `main`
+
+- L'utilisateur a explicitement demandé la promotion.
+- La PR cible `main` depuis `dev` et contient le lot cohérent attendu.
+- Tous les contrôles CI requis sont terminés et verts sur le SHA de la PR.
+- Le versionnement, les notes et le tag prévu correspondent au contenu livré.
+
+Un contrôle absent, ignoré, en attente ou en échec interdit la fusion. Une vérification statique ne remplace pas un scénario d'exécution ou une preuve externe exigée par le changement.
+
+Les audits complets sont exécutés sur une carte d'audit ou sur demande explicite; ils ne sont pas répétés pendant chaque lot d'implémentation.

@@ -1,41 +1,56 @@
 # Carte de la documentation
 
-## Démarrer
+Cette carte indique quel document consulter selon la question. Les procédures complètes restent dans leurs guides canoniques; les README des kits donnent une vue propre à chaque outil.
 
-- `README.md` : présentation, capacités, agents et limites.
-- `CAHIER-DES-CHARGES-KITS-AGENTIQUES.md` : exigences, écarts documentaires, sécurité, reprise, tests et Definition of Done des deux kits.
-- `INSTALLATION.md` : installation guidée, initialisation, mises à jour et dépannage.
-- `distributions/README.md` : installation partagée unique et registre central.
+## Découvrir et installer
 
-## Gouvernance et sécurité
+- [README principal](README.md) : objectif, capacités, limites et démarrage rapide.
+- [Guide d'installation](docs/INSTALLATION.md) : installation partagée, cahiers des charges, Langfuse, mise à jour et dépannage.
+- [Point d'entrée court](INSTALLATION.md) : résumé et liens vers le guide complet.
+- [Distribution partagée](distributions/README.md) : registre commun et fonctionnement des liens de projet.
+- [Exigences du kit](CAHIER-DES-CHARGES-KITS-AGENTIQUES.md) : contrats attendus par les deux variantes.
 
-- `SECURITY.md` : sécurité, secrets, responsabilités et signalement.
-- `VERSIONING.md` : versionnement et releases.
-- `VERSION-HISTORY.md` : historique chronologique des versions et évolutions depuis l'origine.
-- `CONTRIBUTING.md` : GitFlow, commits, validation et revue.
-- `starter-kit-codex/.codex/GOVERNANCE.md` : gouvernance opérationnelle Codex.
-- `starter-kit-claude/.claude/GOVERNANCE.md` : gouvernance opérationnelle Claude.
-- `starter-kit-codex/.codex/policies/CONTINUOUS-IMPROVEMENT-POLICY.md` et son équivalent Claude : apprentissage documenté après incident.
+## Comprendre le fonctionnement
 
-## Orchestration
+- [Fonctionnalités livrées](docs/IMPLEMENTED-FEATURES.md) : inventaire vérifiable par version.
+- [Architecture 2.x](docs/v2/ARCHITECTURE.md) : flux, rôles, runtime, limites et migration.
+- [Matrice de compatibilité](docs/COMPATIBILITY-RELEASE-MATRIX.md) : plateformes et contrôles associés.
+- [Scénarios de validation](docs/TEST-SCENARIO-MATRIX.md) : parcours automatisés, sandbox et intégrations conditionnelles.
+- [Preuves de connecteurs](docs/CONNECTOR-EVIDENCE-CONTRACT.md) : critères de preuve externe.
+- [Langfuse](docs/observability/LANGFUSE-INTEGRATION.md) : configuration et vérification de l'observabilité.
 
-- `starter-kit-codex/.codex/ORCHESTRATION.md` : cycle de travail et coordination Codex.
-- `starter-kit-codex/.codex/CONVERSATION-MODES.md` : modes projet, initialisation, général et maintenance Codex.
-- `starter-kit-codex/.codex/SPECIALIST-AGENTS.md` : agents disponibles et activation Codex.
-- `starter-kit-codex/.codex/policies/INITIALIZATION-TRANSPARENCY.md` : traçabilité du cahier des charges Codex.
-- `starter-kit-claude/.claude/ORCHESTRATION.md` : cycle de travail et coordination Claude.
-- `starter-kit-claude/.claude/CONVERSATION-MODES.md` : modes projet, initialisation, général et maintenance Claude.
-- `starter-kit-claude/.claude/SPECIALIST-AGENTS.md` : agents disponibles et activation Claude.
-- `starter-kit-claude/.claude/policies/INITIALIZATION-TRANSPARENCY.md` : traçabilité du cahier des charges Claude.
+## Utiliser le suivi de projet
 
-## Qualité et livraison
+- [Convention GitHub Projects](docs/policies/GITHUB-PROJECT-WORKFLOW.md) : colonnes, priorités, étiquettes, contenu et vérification des cartes.
+- [Système visuel commun des suivis](starter-kit-codex/.codex/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md) et [version Claude](starter-kit-claude/.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md) : règles partagées entre GitHub Projects et Trello.
+- [Démarrage Trello](starter-kit-codex/.codex/policies/TRELLO-START-STATE.md) et [conventions visuelles Trello](starter-kit-codex/.codex/policies/TRELLO-VISUAL-SYSTEM.md) : détails spécifiques à Trello.
+- [Planification GitHub Projects](starter-kit-codex/.codex/skills/github-projects-planning/SKILL.md) et [version Claude](starter-kit-claude/.claude/skills/github-projects-planning/SKILL.md).
 
-- `starter-kit-codex/.codex/policies/QUALITY-GATES.md` : portes de qualité Codex.
-- `starter-kit-codex/.codex/policies/VALIDATION-POLICY.md` : validation fonctionnelle et visuelle Codex.
-- `starter-kit-codex/.codex/policies/PUSH-VALIDATION.md` : contrôles avant push Codex.
-- `starter-kit-codex/.codex/policies/GIT-FLOW.md` : branches et promotions.
-- `starter-kit-codex/.codex/policies/DELIVERY-CLOSURE-POLICY.md` : définition de terminé.
+## Codex
 
-## Choisir rapidement
+- [README Codex](starter-kit-codex/README.md) : capacités, prérequis, commandes et liens utiles.
+- [Point d'entrée du Coordinateur](starter-kit-codex/AGENTS.md) : règles de démarrage et hiérarchie des politiques.
+- [Démarrage](starter-kit-codex/.codex/START-HERE.md) et [modes de conversation](starter-kit-codex/.codex/CONVERSATION-MODES.md).
+- [Orchestration](starter-kit-codex/.codex/ORCHESTRATION.md), [agents spécialistes](starter-kit-codex/.codex/SPECIALIST-AGENTS.md) et [gouvernance](starter-kit-codex/.codex/GOVERNANCE.md).
+- [Politiques Codex](starter-kit-codex/.codex/policies/) : contrats opérationnels indexés dans `FILE-MANIFEST.md`.
 
-Un débutant commence par `README.md`, puis suit `INSTALLATION.md` et utilise la distribution `shared` avant d’exécuter le diagnostic local.
+## Claude Code
+
+- [README Claude Code](starter-kit-claude/README.md) : capacités, prérequis, commandes et liens utiles.
+- [Point d'entrée du Coordinateur](starter-kit-claude/CLAUDE.md) : règles de démarrage et hiérarchie des politiques.
+- [Démarrage](starter-kit-claude/.claude/START-HERE.md) et [modes de conversation](starter-kit-claude/.claude/CONVERSATION-MODES.md).
+- [Orchestration](starter-kit-claude/.claude/ORCHESTRATION.md), [agents spécialistes](starter-kit-claude/.claude/SPECIALIST-AGENTS.md) et [gouvernance](starter-kit-claude/.claude/GOVERNANCE.md).
+- [Politiques Claude](starter-kit-claude/.claude/policies/) : contrats opérationnels indexés dans `FILE-MANIFEST.md`.
+
+## Contribuer et livrer
+
+- [Contribuer](CONTRIBUTING.md) : branches, commits, contrôles et revue.
+- [Versionnement](VERSIONING.md) : impact, changelog, version et release.
+- [Changelog](CHANGELOG.md) : changements publiés et en préparation.
+- [Historique des versions](VERSION-HISTORY.md) : chronologie depuis l'origine.
+- [Sécurité](SECURITY.md) : signalement et traitement des vulnérabilités.
+- [Modèle de Pull Request](.github/pull_request_template.md) et [modèle de rapport de bug](.github/ISSUE_TEMPLATE/bug_report.md).
+
+## Par où commencer
+
+Un nouvel utilisateur lit le [README](README.md), suit le [guide d'installation](docs/INSTALLATION.md), puis ouvre le kit dans Codex ou Claude Code à la racine du projet. Pour évaluer une fonctionnalité précise, commencer par l'[inventaire des fonctionnalités](docs/IMPLEMENTED-FEATURES.md), puis consulter la politique ou le Skill auquel il renvoie.

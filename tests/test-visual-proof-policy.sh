@@ -7,6 +7,8 @@ for policy in "$root/starter-kit-codex/.codex/policies/VISUAL-PROOF-POLICY.md" "
   rg -q 'navigateur manuel' "$policy"
   rg -q 'demande explicite' "$policy"
   rg -q 'SHA' "$policy"
+  script="${policy%/policies/*}/scripts/validate-visual-proof.sh"
+  test -s "$script"
 done
 for validation in "$root/starter-kit-codex/.codex/policies/VALIDATION-POLICY.md" "$root/starter-kit-claude/.claude/policies/VALIDATION-POLICY.md"; do
   rg -q 'validation Playwright' "$validation"

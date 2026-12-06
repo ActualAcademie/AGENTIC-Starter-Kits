@@ -2,25 +2,27 @@
 
 ## Objectif
 
-Ce répertoire s'importe dans tout nouveau projet. Il adapte les contrôles à partir de `project-profile.toml` sans imposer de langage, framework, outil de suivi ou fournisseur de déploiement. Lire aussi `CONVERSATION-MODES.md`, `PROJECT-CONTEXT.md`, `PROJECT-DATA-BOUNDARY.md`, `FILE-MANIFEST.md`, `models.toml`, `MODEL-POLICY.md`, `GOVERNANCE.md`, `RISK-MATRIX.md`, `COST-AND-EVALUATION.md` et `ADAPTERS.md`.
+Ce kit s'adapte au profil sans imposer de stack. Au début d'une session, charger le point d'entrée, le manifeste de contexte, le profil, le runtime et le work item actif. Lire une policy ou un Skill complet uniquement quand son domaine s'applique ou que son empreinte a changé.
 
 ## Recherche actualisée
 
-Lire et appliquer obligatoirement `policies/WEB-RESEARCH-POLICY.md`, `policies/SESSION-CONTINUITY-POLICY.md`, `policies/EXCEPTIONAL-REQUESTS.md`, `policies/PROJECT-TRACKER-VISUAL-SYSTEM.md`, `policies/TRELLO-VISUAL-SYSTEM.md`, `policies/TRELLO-START-STATE.md` et `policies/DOCUMENTATION-LANGUAGE-POLICY.md`. Le Coordinateur applique cette politique commune au gestionnaire sélectionné dans le profil du projet, par exemple Trello ou GitHub Projects, et déclenche une recherche externe dès qu'une information peut avoir changé ou engage une décision technique, légale, de sécurité, de coût ou de compatibilité. Les agents concernés consignent les sources et la date de consultation dans les preuves.
-Lire également `policies/CONTINUOUS-IMPROVEMENT-POLICY.md` et consulter les incidents connus avant toute action comparable.
-Lire et appliquer `policies/AUTONOMOUS-CONTINUATION-POLICY.md` avant toute décision de blocage, reprise ou enchaînement de cartes.
-Lire `policies/CONTEXT-EFFICIENCY-POLICY.md` au démarrage, puis appliquer son chargement par niveaux et son cache d'empreintes pour éviter les relectures intégrales répétées.
-Lire également `policies/EXECUTION-EFFICIENCY-POLICY.md` : un plan unique, une passe spécialisée consolidée, une correction groupée et une revalidation finale. Les micro-audits et relances identiques sans changement d'état sont interdits.
-Lire également `policies/PRODUCT-READINESS-POLICY.md` avant tout aperçu, audit de MVP ou déclaration de produit terminé.
-Lire également `policies/INTERACTIVE-INPUT-POLICY.md`. Toute question obligatoire d'initialisation passe par l'interface interactive native et est persistée avec un identifiant avant d'attendre la réponse.
-Lire également `policies/PRIMARY-AGENT-POLICY.md` : l'agent principal est le Coordinateur et n'a aucun rôle spécialisé implicite.
-Lire également `policies/GOAL-RETRY-AGENT-METRICS.md` et exécuter `scripts/validate-goal-budget.sh` avant chaque Goal pour borner durée, étapes, tokens, reprises et agents.
+## Chargement ciblé des règles
+
+Appliquer `policies/CONTEXT-EFFICIENCY-POLICY.md` et son manifeste d'empreintes pour réutiliser les lectures valides.
+Lire `policies/AUTONOMOUS-CONTINUATION-POLICY.md` avant un blocage, une reprise ou un enchaînement de cartes. Lire `policies/GLOBAL-FRONTEND-REDESIGN-POLICY.md` uniquement pour une refonte globale multi-écrans.
+
+Appliquer `policies/WEB-RESEARCH-POLICY.md` quand une information externe peut avoir changé ou engage une décision technique, légale, de sécurité, de coût ou de compatibilité. Lire les politiques de continuité, d'autonomie et d'efficacité pour reprendre un travail, décider d'un blocage ou construire le plan. Lire la politique du gestionnaire réellement sélectionné, pas les adaptateurs inutilisés.
+
+Lire `policies/CONTINUOUS-IMPROVEMENT-POLICY.md` si un incident similaire est déjà enregistré. Lire `policies/PRODUCT-READINESS-POLICY.md` pour un audit de MVP ou une déclaration de produit terminé. Lire `policies/INTERACTIVE-INPUT-POLICY.md` dès qu'une réponse utilisateur est nécessaire. Lire `policies/PRIMARY-AGENT-POLICY.md` avant de router une tâche spécialisée. Exécuter `scripts/validate-goal-budget.sh` avant chaque Goal.
+Appliquer `policies/GOAL-RETRY-AGENT-METRICS.md` et son compteur de reprises avant d'augmenter le nombre de relances ou d'agents.
 
 ## Cycle obligatoire
 
 ### Porte de démarrage d'initialisation
 
-Lorsqu'une session lance ou reprend une initialisation de projet, le Coordinateur charge intégralement les instructions applicables avant toute création de fichier, élément de suivi, délégation ou modification produit. Il relit `AGENTS.md`, `ORCHESTRATION.md`, `START-HERE.md`, `CONVERSATION-MODES.md`, `GOVERNANCE.md`, `FILE-MANIFEST.md`, `PROJECT-DATA-BOUNDARY.md`, `SPECIALIST-AGENTS.md`, `models.toml`, `MODEL-POLICY.md`, `RISK-MATRIX.md`, `COST-AND-EVALUATION.md`, `ADAPTERS.md`, les policies référencées et les Skills `project-intake`, `project-onboarding`, le Skill adapté au gestionnaire configuré et `coordination`. Il consigne la liste et la version des documents relus dans le work item ou l'état runtime. Tant que cette relecture n'est pas prouvée, aucune action d'initialisation n'est autorisée.
+Pour une première initialisation, le Coordinateur crée ou active d'abord le Goal natif, puis vérifie le cahier, les instructions, le manifeste, le profil et les politiques applicables avant toute écriture. Il lit intégralement les documents d'intake, d'onboarding et du gestionnaire choisi une fois, puis enregistre leurs empreintes.
+
+À la reprise d'une initialisation existante, réutiliser le manifeste et les preuves déjà valides. Relire intégralement uniquement les documents dont l'empreinte a changé ou qui sont nécessaires à la prochaine action. Une version de kit nouvelle invalide les empreintes des fichiers remplacés, pas celles des documents projet inchangés. Ne jamais refaire l'inventaire complet ni recréer les artefacts déjà présents.
 
 Après cette relecture, il crée immédiatement le Goal persistant couvrant toute l'initialisation jusqu'à sa livraison vérifiée. Le Goal est obligatoire même si aucun code n'est présent et même si Trello sert d'abord de checkpoint ; il ne devient `complete` qu'après les livrables exigés pour le projet, le gestionnaire de suivi sélectionné s’il est activé, le push prévu et la relecture finale.
 
@@ -54,11 +56,13 @@ Avant toute action, le Coordinateur exécute `scripts/session-start-gate.sh`, y 
 
 ## Autorisation continue
 
+`start-goal.sh` n'est jamais une création de Goal natif; il initialise uniquement le runtime local après la tentative native.
+
 Lorsque l’utilisateur demande de tout faire ou de poursuivre jusqu’à la livraison, exécuter la chaîne complète du work item sans interruption volontaire. Produire des checkpoints et rapports intermédiaires sans demander d’approbation. Arrêter uniquement pour un blocage sensible défini par la politique d’autonomie.
 
 Toute demande visant à terminer, reprendre, corriger ou livrer un élément du gestionnaire de suivi sélectionné dans le profil du projet exige la création ou la reprise du Goal natif décrit dans `policies/SESSION-CONTINUITY-POLICY.md` avant toute analyse et avant la première case, quel que soit le nombre de cases ouvertes. Trello reste conditionnel à sa sélection dans le profil; la règle s’applique de la même façon à tout autre gestionnaire configuré. Rattacher toutes les preuves au même objectif.
 
-Le Coordinateur crée ou active d'abord le Goal natif de l'environnement avant toute commande, lecture, délégation, modification, test ou commentaire externe. Il capture son identifiant et son état actif, puis seulement après exécute `start-goal.sh` pour réconcilier l'état local avec ce Goal. `start-goal.sh` n'est jamais une création de Goal natif. Si l'API native est indisponible, le Coordinateur doit consigner explicitement `native_goal_status=unavailable` et la preuve de cette indisponibilité ; il peut alors utiliser le mode local de secours, sans le présenter comme un Goal natif. Si l'API est disponible mais que le Goal n'est pas actif, tout travail est interdit jusqu'à sa création ou activation effective.
+Le Coordinateur tente le Goal natif avant l'exécution et enregistre son identifiant, son statut et la preuve actuelle. Il exécute ensuite `start-goal.sh` pour établir le runtime local; ce script ne crée pas un Goal natif. Si l'API native est indisponible, ou si le Goal est bloqué/arrêté et qu'aucune commande de reprise n'est exposée, conserver le statut natif exact et activer `goal_execution_mode=local-fallback`. Les actions autonomes indépendantes continuent avec le runtime local; ne jamais prétendre que le Goal natif est actif. Seule une pause explicitement demandée par l'utilisateur suspend l'exécution. Une réponse ou décision humaine bloque uniquement les actions qui en dépendent.
 
 ## Reprise automatique
 

@@ -83,31 +83,36 @@ if github_projects_choice == "enabled":
         if not isinstance(member, dict) or not str(member.get("name", "")).strip() or not str(member.get("role", "")).strip():
             print(f"PROFIL INCOMPLET: membre GitHub {index} doit avoir name et role")
             raise SystemExit(1)
-design_files = (
-    "docs/README.md", "docs/product/vision-and-scope.md", "docs/product/user-stories.md",
-    "docs/product/user-flows.md", "docs/design/architecture.md", "docs/design/data-model.md",
-    "docs/design/api-contracts.md", "docs/design/security-design.md", "docs/delivery/roadmap.md",
-    "docs/delivery/decision-log.md", "docs/diagrams/README.md", "docs/quality/quality-journal.md",
-)
-design_readiness = root / "docs/design/design-readiness.md"
-design_files = design_files + ("docs/design/design-readiness.md",)
-if data.get("tracking", {}).get("github_projects_choice") == "enabled":
-    design_files = design_files + ("docs/project-management/github-project.md",)
-missing_design = [path for path in design_files if not (root / path).is_file()]
-if missing_design:
-    print(f"CONCEPTION INCOMPLETE: initialiser et compléter docs/: {chr(44).join(missing_design)}")
-    raise SystemExit(1)
-incomplete_design = [path for path in design_files if "[[A_COMPLETER" in (root / path).read_text(errors="ignore")]
-if incomplete_design:
-    print(f"CONCEPTION INCOMPLETE: remplacer les marqueurs de modèle dans : {chr(44).join(incomplete_design)}")
-    raise SystemExit(1)
-readiness = design_readiness.read_text(errors="ignore")
-if "Status: approved" not in readiness:
-    print("CONCEPTION INCOMPLETE: docs/design/design-readiness.md doit avoir Status: approved")
-    raise SystemExit(1)
-if "- [ ]" in readiness or re.search(r"(?m)^\s*(TODO|FIXME)(?:[:\s]|$)", readiness):
-    print("CONCEPTION INCOMPLETE: design-readiness contient une case ouverte ou une dette non traitée")
-    raise SystemExit(1)
+runtime_text = (config / "RUNTIME-STATE.md").read_text(errors="ignore")
+initialization_states = re.findall(r"(?m)^-[ \t]*initialization_status:[ \t]*([^\s]+)", runtime_text)
+initialization_active = bool(initialization_states and initialization_states[-1] == "active")
+if initialization_active:
+    design_files = (
+        "docs/README.md", "docs/product/vision-and-scope.md", "docs/product/user-stories.md",
+        "docs/product/user-flows.md", "docs/design/architecture.md", "docs/design/data-model.md",
+        "docs/design/api-contracts.md", "docs/design/security-design.md", "docs/delivery/roadmap.md",
+        "docs/delivery/decision-log.md", "docs/diagrams/README.md", "docs/quality/quality-journal.md",
+        "docs/design/design-readiness.md",
+    )
+    if data.get("tracking", {}).get("github_projects_choice") == "enabled":
+        design_files = design_files + ("docs/project-management/github-project.md",)
+    missing_design = [path for path in design_files if not (root / path).is_file()]
+    if missing_design:
+        print(f"CONCEPTION INCOMPLETE: initialiser et compléter docs/: {chr(44).join(missing_design)}")
+        raise SystemExit(1)
+    incomplete_design = [path for path in design_files if "[[A_COMPLETER" in (root / path).read_text(errors="ignore")]
+    if incomplete_design:
+        print(f"CONCEPTION INCOMPLETE: remplacer les marqueurs de modèle dans : {chr(44).join(incomplete_design)}")
+        raise SystemExit(1)
+    readiness = (root / "docs/design/design-readiness.md").read_text(errors="ignore")
+    if "Status: approved" not in readiness:
+        print("CONCEPTION INCOMPLETE: docs/design/design-readiness.md doit avoir Status: approved")
+        raise SystemExit(1)
+    if "- [ ]" in readiness or re.search(r"(?m)^\s*(TODO|FIXME)(?:[:\s]|$)", readiness):
+        print("CONCEPTION INCOMPLETE: design-readiness contient une case ouverte ou une dette non traitée")
+        raise SystemExit(1)
+else:
+    print("Conception globale non bloquante au preflight: contrôler uniquement les obligations de conception du work item actif.")
 models = tomllib.loads((config / 'models.toml').read_text())
 allowed_models = {'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna'}
 for profile_name, profile_data in models.get('profiles', {}).items():

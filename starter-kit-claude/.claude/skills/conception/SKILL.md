@@ -11,7 +11,7 @@ Produire et maintenir un dossier de conception détaillé, exploitable par une �
 
 ## Quand l utiliser
 
-Obligatoire juste après acceptation du cahier des charges et avant toute implémentation. Obligatoire de nouveau quand changent le périmètre, les stories, les données, l architecture, une interface, les permissions, le déploiement ou un risque significatif.
+Obligatoire pendant l initialisation du projet, avant le premier développement produit. Pour les work items suivants, utiliser une conception ciblée : rouvrir cette procédure complète seulement si le périmètre produit, une décision d architecture, un contrat partagé, le modèle de données, la sécurité ou un risque significatif change. Une retouche d interface ou l ajout d un écran déjà cadré reçoit un brief de conception court dans le work item, sans régénérer le dossier `docs/`.
 
 ## Entrées
 
@@ -19,7 +19,7 @@ Cahier accepté, profil technique, inventaire existant, contraintes, critères d
 
 ## Procédure
 
-1. Exécuter `initialize-project-design.sh` sans écraser les documents existants.
+1. Exécuter `initialize-project-design.sh` sans écraser les documents existants uniquement pendant l initialisation. Pour une feature existante, lire les documents directement concernés et noter le delta de conception dans le work item.
 2. Lire tous les éléments du cahier et distinguer faits, hypothèses, inconnues et décisions nécessaires.
 3. Compléter `docs/product/vision-and-scope.md` avec acteurs, problème, objectifs mesurables, périmètre, hors périmètre et contraintes.
 4. Écrire des user stories priorisées avec règles métier, critères observables, erreurs, permissions, cas limites et référence de test.

@@ -2,11 +2,15 @@
 
 ## Principe
 
+## Garde native-first
+
+Pour une carte ou un work item, créer ou reprendre le Goal natif avant la première lecture du travail actif. Tenter le Goal natif en premier lorsqu'il est disponible; si son API ou sa reprise est indisponible, enregistrer `native_goal_status=unavailable`, préserver son statut réel et utiliser le fallback local documenté pour continuer les actions autonomes.
+
 Toute question ou demande adressée à l'utilisateur, quel que soit l'agent et le type de décision, doit passer par l'interface interactive native ou son secours persistant officiel. Un message libre ne constitue jamais une demande valide et ne peut pas suspendre ou clôturer un Goal.
 
 Une demande ponctuelle et un objectif persistant ne sont pas équivalents. Pour un travail multi-étapes, le Coordinateur doit utiliser le mécanisme d'objectif persistant de l'environnement lorsqu'il est disponible, avec une fin mesurable, les preuves attendues, les contraintes, le budget et la condition de blocage.
 
-Cette politique ne prétend pas transformer une conversation ordinaire en boucle autonome. Si l'environnement ne fournit pas d'objectif ou de session persistante, l'agent conserve l'état local et indique clairement que la reprise nécessite un nouveau tour utilisateur.
+Cette politique ne prétend pas transformer une conversation ordinaire en boucle autonome. Si l'environnement ne fournit pas d'objectif ou de session persistante, l'agent conserve l'état local et indique clairement que la reprise nécessite un nouveau tour utilisateur. L'indisponibilité d'un Goal natif ne rend pas le projet entier inexécutable : le Coordinateur poursuit les actions locales indépendantes avec le suivi local, sans prétendre que le Goal natif est actif.
 
 ## Contrat d'un objectif persistant
 
@@ -24,9 +28,9 @@ Un objectif actif n'autorise pas une clôture fondée sur une impression. La cl�
 
 ## Reprise et limites
 
-L'agent peut reprendre automatiquement seulement si l'objectif est actif, que la session est idle, qu'aucune entrée utilisateur n'attend et qu'aucun travail n'est en cours. Un objectif en mode Plan ne doit pas déclencher de continuation d'implémentation. Une interruption volontaire ou une décision humaine requise met l'objectif en pause ou en blocage et doit être journalisée. Une limite de budget native (`budgetLimited` ou `budget-limited`) est un arrêt technique du Goal, pas un blocage du projet : conserver les preuves, passer le runtime en `needs-review`, enregistrer `native_goal_status: budget-limited` et indiquer comme `next_action` la création ou l'activation d'un nouveau Goal avec un budget suffisant. Une CI en cours, une intégration temporairement indisponible, une commande réessayable ou une reconnexion attendue sont des états `waiting`, jamais `blocked` et jamais une pause native du Goal. Le Coordinateur conserve `next_action`, enregistre un checkpoint `waiting` et reprend dès que la condition est résolue.
+L'agent reprend les actions autonomes si le Goal natif est actif ou si un mode local de secours est enregistré et que l'utilisateur n'a pas explicitement demandé une pause. Un objectif en mode Plan ne déclenche pas l'implémentation. Un état natif `blocked`, `paused` ou `budget-limited` est rapporté fidèlement; il ne prouve pas à lui seul une demande de pause de l'utilisateur et n'efface pas les tâches indépendantes. Si l'API native ne permet pas de reprendre le Goal, conserver l'identifiant et le statut natif, passer `goal_execution_mode` à `local-fallback`, enregistrer la cause et continuer les actions indépendantes avec le runtime local. Seule une pause explicitement demandée par l'utilisateur suspend l'exécution. Une CI en cours, une intégration temporairement indisponible, une commande réessayable ou une reconnexion attendue sont des états `waiting`, jamais `blocked` et jamais une pause native inférée. Le Coordinateur conserve `next_action`, enregistre un checkpoint et reprend dès que la condition est résolue.
 
-À chaque reprise : relire `RUNTIME-STATE.md`, le work item, les preuves et le dernier résultat de tour, puis exécuter `next_action`. Si l'environnement a malgré tout marqué le Goal natif `blocked` pour une attente récupérable, le Coordinateur doit d'abord réconcilier l'état local `waiting`, demander la reprise native uniquement si l'interface l'exige, puis exécuter `next_action` immédiatement. Ne jamais annoncer « je poursuis » sans lancer une action observable dans le même tour lorsque l'environnement le permet.
+À chaque reprise : relire `RUNTIME-STATE.md`, le work item, les preuves et le dernier résultat de tour, puis exécuter `next_action`. Si le Goal natif est `blocked`, `paused` ou indisponible et qu'aucune commande de reprise native n'existe, garder ce statut natif exact, activer explicitement le mode local de secours et exécuter les actions autonomes indépendantes. Ne jamais écrire `native_goal_status: active` sans preuve native actuelle. Ne jamais annoncer « je poursuis » sans lancer une action observable dans le même tour lorsque l'environnement le permet.
 
 Un même blocage ne peut pas être répété plus de deux tours de Goal. Au deuxième tour, le Coordinateur doit changer d'approche et exécuter une action de déblocage concrète, par exemple installer provisoirement un outil gratuit, déléguer une analyse indépendante, utiliser une alternative locale, réduire le périmètre ou demander une décision humaine consolidée avec toutes les alternatives tentées. Il est interdit de produire un troisième tour identique ou de rendre la main avec le même `next_action` sans preuve de changement.
 
@@ -38,9 +42,9 @@ Un agent spécialiste ne peut pas rester actif sur le même symptôme sans sorti
 
 Quand elles existent, utiliser les commandes natives de l'environnement. Ne pas inventer une commande équivalente et ne pas traiter un mode Agent ou Work locally comme une garantie de persistance.
 
-### Garde native-first
+### Garde Goal natif et secours local
 
-Pour toute demande qui implique une action, le Goal natif doit être créé ou activé avant la première lecture, commande, délégation, modification, test ou interaction externe. Le Coordinateur conserve alors son identifiant et son état dans l'état runtime, puis initialise l'état local. Le script local de démarrage ne crée pas le Goal natif et ne peut jamais justifier à lui seul une exécution persistante. Si l'API native n'est pas exposée, le Coordinateur enregistre `native_goal_status=unavailable` avec une preuve observable avant d'utiliser le secours local. Si l'API est exposée mais que l'état natif n'est pas `active`, le travail est refusé et aucune conclusion n'est autorisée.
+Pour toute demande qui implique une action, tenter le Goal natif lorsque l'environnement le fournit, puis enregistrer identifiant, statut et preuve. Le script local de démarrage ne crée pas le Goal natif. Si l'API est indisponible, ou si le Goal est bloqué/arrêté et qu'aucune commande de reprise n'est exposée, utiliser `goal_execution_mode: local-fallback`, garder le statut natif exact et poursuivre les tâches autonomes. Une pause explicitement demandée par l'utilisateur reste une vraie suspension. Une porte humaine suspend seulement les actions qui en dépendent. Les validations de runtime ne doivent pas transformer une absence d'API en incohérence ni falsifier un statut natif.
 
 ## Activation automatique depuis Trello
 
