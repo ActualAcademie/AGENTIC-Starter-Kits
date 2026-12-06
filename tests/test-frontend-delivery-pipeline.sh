@@ -6,9 +6,10 @@ for kit in codex claude; do
   policy="$root/starter-kit-$kit/$hidden/policies/FRONTEND-DELIVERY-PIPELINE.md"
   coordinator="$root/starter-kit-$kit/$hidden/agents/coordinateur.$([ "$kit" = codex ] && printf toml || printf md)"
   test -s "$policy"
-  grep -Fq 'refonte desktop complète' "$policy"
-  grep -Fq 'Aucun audit responsive' "$policy"
-  grep -Fq 'docker_source_sha' "$policy"
-    grep -Fq 'FRONTEND-DELIVERY-PIPELINE' "$coordinator"
+  grep -Fq 'responsive inclus' "$policy"
+  grep -Fq 'une seule passe Playwright consolidée' "$policy"
+  grep -Fq 'Ne pas attendre une validation humaine écran par écran' "$policy"
+  grep -Fq 'vérifications affectées' "$policy"
+  grep -Fq 'FRONTEND-DELIVERY-PIPELINE' "$coordinator"
 done
-echo "Pipeline frontend desktop puis responsive Codex/Claude: OK"
+echo 'Pipeline frontend rapide et consolidé Codex/Claude: OK'

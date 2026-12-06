@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle : **2.1.10**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle : **2.1.12**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.10-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.12-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -135,7 +135,7 @@ Le suivi est choisi explicitement dans `[tracking].mode` : `local`, `github` ou 
 
 Les règles de contenu, labels, priorités, colonnes, checklists, commentaires, relecture et statut sont communes aux modes GitHub Projects et Trello. Une carte ou Issue n'est jamais créée sans description détaillée, propriétaire, périmètre, dépendances, critères d'acceptation, preuves attendues et Definition of Done.
 
-Les statuts communs sont `Todo`, `In Progress` et `Done`. La revue et le blocage sont des métadonnées ou labels, pas des colonnes supplémentaires par défaut.
+Le suivi utilise quatre étapes : prévu, en cours, en revue et terminé. GitHub Projects conserve `Backlog`, `In progress`, `Review` et `Done`; Trello utilise `À faire`, `En cours`, `À vérifier` et `Terminé`. Sur GitHub Projects, `Review` est rouge et `Done` violet lorsque les options natives le permettent. Les labels de blocage, de priorité ou de domaine restent distincts du statut.
 
 ## Conception, audits et tests
 

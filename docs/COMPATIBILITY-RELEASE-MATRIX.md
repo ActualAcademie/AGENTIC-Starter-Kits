@@ -1,25 +1,28 @@
-# Matrice de compatibilité et de release 2.0
+# Matrice de compatibilité et de release
 
-Contrat vérifiable de la carte #924. Le contrôle exécutable est
-`scripts/check-kit-compatibility.py`.
+Cette matrice décrit les variantes et plateformes prévues. Le contrôle automatisé vérifie les fichiers, outils et contrats présents; il ne prouve pas à lui seul un essai d'exécution réel sur chaque système d'exploitation.
 
-| Surface | Codex | Claude | macOS | Linux | Windows | Release 2.0 |
-|---|---:|---:|---:|---:|---:|---:|
-| Runtime et manifestes | oui | oui | oui | oui | oui | obligatoire |
-| Outils partagés | oui | oui | oui | oui | Git Bash/WSL | obligatoire |
-| Pause/reprise | oui | oui | oui | oui | Git Bash/WSL | obligatoire |
-| Désinstallation simulée | oui | oui | oui | oui | oui | obligatoire |
-| Désinstallation autorisée | oui | oui | oui | oui | oui | obligatoire |
-| Observabilité Langfuse | optionnelle | optionnelle | oui | local Docker ou VPS HTTPS | configuration sans secret | obligatoire si activée |
+Le contrôle associé est [`scripts/check-kit-compatibility.py`](../scripts/check-kit-compatibility.py).
 
-Windows est supporté par Python et par les scripts `.sh` via Git Bash ou WSL.
-PowerShell natif n’est pas annoncé comme supporté par ces scripts.
+## Variantes et plateformes
 
-## Matrice de release
-
-| Version | Contrat | Codex | Claude | OS | Statut |
+| Surface | Codex | Claude Code | macOS | Linux | Windows |
 |---|---|---|---|---|---|
-| 2.0.x | runtime v2, outils partagés, désinstallation sûre | supporté | supporté | macOS/Linux/Windows | validé par le contrôle |
+| Installation `shared` | Oui | Oui | Bash | Bash | Git Bash ou WSL |
+| Runtime et manifestes | Oui | Oui | Prise en charge visée | Prise en charge visée | Git Bash ou WSL |
+| Outils partagés | Oui | Oui | Oui | Oui | Git Bash ou WSL |
+| Pause, reprise et mise à jour | Oui | Oui | Bash | Bash | Git Bash ou WSL |
+| Désinstallation avec simulation préalable | Oui | Oui | Bash | Bash | Git Bash ou WSL |
+| Langfuse | Optionnel | Optionnel | Docker local ou VPS HTTPS | Docker local ou VPS HTTPS | Configuration compatible, exécution locale selon Docker |
 
-Une release est refusée si `VERSION` n’est pas SemVer 2.x, si un kit ou un outil
-partagé manque, si un script n’est pas exécutable, ou si le désinstalleur manque.
+PowerShell natif n'est pas annoncé comme interpréteur des scripts `.sh`. Les workflows CI actuels exécutent les contrôles sur Linux (`ubuntu-latest`); la compatibilité macOS et Windows n'est donc pas équivalente à une validation CI sur ces systèmes.
+
+## Contrat de version
+
+Le dépôt accepte les versions SemVer `2.x.y`. La version de `VERSION` doit correspondre aux deux manifestes `KIT.toml`, aux références de version des README, au changelog, à l'historique et au tag après publication.
+
+## Portée du contrôle automatisé
+
+Le script vérifie la version SemVer 2.x, la présence des composants requis, les permissions exécutables et le désinstalleur. Il ne valide pas les accès à Codex ou Claude Code, la configuration de Docker, la connexion à Langfuse ni l'exécution réelle des commandes sur tous les systèmes.
+
+Une affirmation de compatibilité réelle doit citer le scénario exécuté, le système, la version des outils et son résultat. Ne pas transformer une vérification statique ou un test Linux en preuve d'exécution macOS ou Windows.

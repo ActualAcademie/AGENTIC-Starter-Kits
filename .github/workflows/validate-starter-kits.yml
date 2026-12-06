@@ -47,7 +47,7 @@ jobs:
         run: bash scripts/verify-central-tool-registry.sh
 
       - name: Run build, tracker and context regression tests
-        run: python3 -m unittest tests/test_build_freshness_policy.py tests/test_github_project_workflow.py scripts/test_context_token_audit.py
+        run: python3 -m unittest tests/test_build_freshness_policy.py tests/test_visual_proof_manifest.py tests/test_github_project_workflow.py scripts/test_context_token_audit.py
 
       - name: Run report security controls
         run: python3 -m unittest tests/test_report_security.py tests/test_report_security_qa.py

@@ -1,41 +1,37 @@
-# Politique frontend premium et maintenable
+# Qualité frontend
 
-Cette politique s'applique à toute création, correction ou refonte d'interface.
+Cette politique s'applique aux créations, corrections et refontes d'interface. Elle vise une qualité perceptible et maintenable sans transformer chaque demande en audit long.
 
-## Responsabilité
+## Responsabilités
 
-L'agent `frontend` est responsable de l'implémentation visuelle et de l'architecture frontend. Le Coordinateur ne remplace pas cet agent. QA et l'Auditeur interviennent dans la passe finale prévue, pas à chaque modification.
+`frontend` possède l'implémentation visuelle et son architecture. Le Coordinateur cadre et intègre. QA vérifie le comportement et les viewports à la fin du lot. L'Auditeur vérifie indépendamment les critères et les preuves, sans refaire les mêmes essais.
 
-## Refonte sur base propre
+## Mise en œuvre
 
-Quand la demande contient refonte, redesign, nouvelle direction artistique ou reconstruction, l'agent doit commencer par une composition indépendante. Il ne modifie pas aveuglément l'ancien arbre de composants.
+- Lire le work item, le brief produit, la direction visuelle existante et les composants concernés. Réutiliser les décisions déjà validées.
+- Pour une correction ciblée, corriger directement la cause dans le périmètre et exécuter les contrôles ciblés.
+- Pour une feature ou refonte, consigner dans le work item une composition adaptée à la taille du lot. Mettre à jour la documentation de conception seulement si une décision durable ou la direction visuelle change.
+- Ne pas attendre une validation humaine écran par écran. L'utilisateur peut revoir l'ensemble à la fin, sauf demande explicite de revue intermédiaire.
+- Structurer le code selon les responsabilités réellement présentes: layouts, pages, composants, hooks, types, données et styles. Rechercher la réutilisation utile sans créer d'abstraction artificielle. Un fichier long déclenche une évaluation, pas un découpage mécanique.
+- Éviter les fichiers monolithiques qui mélangent plusieurs responsabilités; extraire uniquement les modules qui clarifient le code ou facilitent sa réutilisation.
+- Préserver les parcours existants ou documenter leur remplacement. Couvrir les états loading, vide, erreur, succès, focus, désactivé et tactile lorsqu'ils s'appliquent au périmètre.
 
-Avant le code, il produit une carte de composition avec les pages, layouts, composants, hooks, données, tokens et responsabilités. L'ancien code sert de référence fonctionnelle et de source de migration, mais n'est pas la structure cible.
+## Responsive et vérification
 
-La nouvelle composition doit être implémentée dans une frontière claire et vérifiable. L'ancien arbre reste intact tant que la parité fonctionnelle n'est pas démontrée, puis les fichiers devenus inutiles sont supprimés avec une preuve de recherche des références. Aucune suppression destructive n'est faite sans preuve.
+Le responsive est traité dans l'implémentation avec des layouts fluides et des règles adaptées aux contenus. Une matrice complète de compatibilité n'est pas exigée pendant le développement courant. L'audit complet d'accessibilité, de performance ou de responsive est réservé à une carte dédiée ou à une demande explicite.
 
-## Architecture obligatoire
+À la fin d'un lot frontend, QA effectue une passe Playwright consolidée sur les routes, interactions, états et viewports essentiels du périmètre. L'Auditeur relit les mêmes preuves et les critères sans relancer les captures. Après correction, ne rejouer que les contrôles affectés, sauf changement de SHA, de build ou de comportement commun. L'audit complet d'accessibilité, de performance ou de responsive est réservé à une carte dédiée ou à une demande explicite.
 
-Séparer autant que le périmètre le justifie les layouts, pages ou containers, composants de présentation, primitives de design system, hooks, types, données et styles. Chaque module doit avoir une responsabilité lisible et une API de props explicite.
+Une capture visuelle est rattachée au SHA source et servi, au build, à l'URL, à la route, au viewport et à l'heure. Une preuve avec données synthétiques démontre le rendu uniquement, pas l'authentification ni la fin d'un parcours métier réel. Voir `VISUAL-PROOF-POLICY.md`.
 
-Éviter les composants monolithiques, les fichiers qui mélangent rendu, état, accès aux données et styles, les duplications de markup, les styles ad hoc et les constantes dispersées. Un fichier dépassant environ 250 lignes ou contenant plusieurs domaines d'état doit être justifié ou découpé avant livraison.
+Un résultat d'environnement inaccessible depuis un contexte ne prouve pas l'indisponibilité du service. Utiliser Playwright et une voie d'observation autorisée et bornée; sans preuve, noter `NOT PROVEN` sans rebuild ou modification d'infrastructure spéculatif.
 
-Avant d'ajouter un composant, rechercher les composants et tokens réutilisables. Toute duplication conservée doit être justifiée dans le work item. Les variantes doivent être exprimées par des props ou des tokens cohérents, pas par des copies presque identiques.
+## Niveau de finition
 
-## Qualité premium
+Le résultat respecte l'identité, la hiérarchie visuelle, la lisibilité, l'accessibilité et les performances du produit. Une refonte doit produire des différences visuelles observables et non une simple retouche cosmétique. Pour les produits qui le permettent, appliquer les principes Framer-like sans copier une marque ni sacrifier la maintenabilité.
 
-Le résultat doit avoir une hiérarchie, une composition et une personnalité visuelle réellement perceptibles. Un simple changement de couleur, de marge ou de texte dans l'ancien écran ne constitue pas une refonte complète. La direction artistique, les références, les anti-références, les tokens, les états et les médias sont documentés avant l'implémentation.
+Les médias sont cohérents avec la marque, utilisables aux formats prévus et accompagnés de leur provenance et texte alternatif lorsqu'ils s'appliquent. Les animations respectent `prefers-reduced-motion`.
 
-Les états loading, vide, erreur, succès, focus, désactivé et tactile sont conçus avec les mêmes composants. Les images, icônes et animations respectent la marque, l'accessibilité, la provenance et les performances.
+## Compte rendu
 
-## Cadence efficace
-
-En mode `quick-fix`, exécuter seulement les contrôles directement concernés. En mode `feature`, terminer le lot cohérent d'implémentation avant de lancer la revue responsive, navigateur, accessibilité ou animation exhaustive. Ces audits sont réservés à la fin du lot, à une carte d'audit ou à une demande explicite.
-
-QA et l'Auditeur ne relancent pas une analyse complète après chaque micro-correction. Ils relisent le même SHA final, dans une passe groupée, avec les mêmes écrans, données, viewports et états.
-
-## Preuves de livraison
-
-Le rapport frontend doit contenir la carte de composition, l'inventaire de réutilisation, les fichiers créés ou découpés, les tests ciblés, les limites et la preuve visuelle finale. Une refonte inclut une comparaison avant/après réellement observable et liste les différences perceptibles.
-
-La livraison est refusée si l'agent a seulement retouché l'ancien écran malgré une demande de refonte, si le composant principal reste monolithique sans justification, si le rendu reste générique ou si la preuve visuelle ne correspond pas au SHA livré.
+Le rapport de fin de lot indique les pages et états traités, les composants créés ou modifiés, les tests ciblés, la passe Playwright groupée, les viewports, les captures et les limites restantes. Ne pas produire un dossier d'audit séparé sauf si le work item ou l'utilisateur le demande.

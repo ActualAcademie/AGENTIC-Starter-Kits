@@ -8,7 +8,7 @@ Tout contenu rédigé dans Trello est en français. Les commandes, identifiants,
 
 ## Statuts et listes
 
-Les trois statuts canoniques sont `Todo`, `In Progress` et `Done`, dans cet ordre. Réutiliser les listes existantes lorsque leur correspondance est claire. Les états de blocage, de revue, de priorité, d’échéance ou d’archivage sont représentés par des étiquettes ou métadonnées, jamais par des colonnes supplémentaires. La taille de l’équipe et les phases MVP ne créent pas de colonnes supplémentaires.
+Créer ou réutiliser quatre listes, dans cet ordre : `À faire`, `En cours`, `À vérifier` et `Terminé`. Elles correspondent aux étapes sémantiques communes prévues, en cours, en revue et terminées. Les états de blocage, de priorité, d’échéance ou d’archivage sont représentés par des étiquettes ou métadonnées, jamais par des colonnes supplémentaires. La taille de l'équipe et les phases MVP ne créent pas de colonnes supplémentaires.
 
 ## Étiquettes
 

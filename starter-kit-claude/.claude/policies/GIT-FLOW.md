@@ -18,7 +18,7 @@ Le kit minimise le nombre d'objets Git sans sacrifier la traçabilité. Par déf
 
 Les commits restent atomiques et lisibles, mais un commit séparé n'est créé que pour une intention réellement indépendante, une migration ou un lockfile qui doit être isolé, une correction de sécurité, une limite technique documentée ou un besoin de rollback distinct. Les checkpoints, rapports, corrections de lint, mises à jour README, preuves CI et petits ajustements liés restent regroupés dans la branche et la PR du même lot. Le Coordinateur ne crée jamais une branche ou une PR par agent, fichier, test, commentaire, preuve ou erreur corrigée.
 
-Avant la PR, il regroupe les changements cohérents lorsque cela ne détruit pas une preuve ou une possibilité de retour arrière, puis vérifie le diff global depuis la branche d'intégration. Une seule PR de promotion vers `main` est créée par lot cohérent et version.
+Avant la PR, il regroupe les changements cohérents lorsque cela ne détruit pas une preuve ou une possibilité de retour arrière, puis vérifie le diff global depuis la branche d'intégration. Une promotion vers `main` est préparée uniquement après une demande explicite de l'utilisateur.
 
 ## Promotion
 
@@ -46,7 +46,7 @@ Si Git est indisponible, le Coordinateur peut préparer le travail et les preuve
 
 ## Pull Requests automatiques
 
-Une PR de travail cible `develop` ou `dev`. Une fois cette PR fusionnée et vérifiée, le Coordinateur crée automatiquement l'unique PR de promotion vers `main`, attend les contrôles, la fusionne et vérifie le SHA distant lorsque la demande de livraison est active. Aucun push direct vers une branche protégée n'est autorisé.
+Une PR de travail cible `develop` ou `dev`. Après fusion vérifiée, le Coordinateur poursuit les tâches prévues sur la branche d'intégration. Une PR de promotion vers `main` n'est créée qu'après une demande explicite de l'utilisateur. Avant toute fusion, tous les contrôles CI requis doivent être terminés et verts; un contrôle absent, en attente, ignoré ou en échec interdit la fusion. Aucun push direct vers une branche protégée n'est autorisé.
 
 Après vérification de la fusion dans `dev` ou `develop`, le Coordinateur exécute `scripts/cleanup-integrated-branch.sh <branche-intégration> <branche-travail>`. Le script refuse toute branche protégée, vérifie l ancêtre fusionné, exige un worktree propre, puis supprime la branche de travail sur `origin` et en local. Une branche n est conservée que si la fusion, la preuve distante ou le nettoyage échoue.
 

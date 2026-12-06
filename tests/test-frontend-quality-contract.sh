@@ -15,16 +15,16 @@ grep -Fq 'FRONTEND-QUALITY-POLICY.md' "$codex_agent"
 grep -Fq 'FRONTEND-QUALITY-POLICY.md' "$claude_agent"
 
 for policy in "$codex_policy" "$claude_policy"; do
-  grep -Fq 'composition indépendante' "$policy"
-  grep -Fq 'Architecture obligatoire' "$policy"
-  grep -Fq 'inventaire de réutilisation' "$policy"
-  grep -Fq 'analyse complète après chaque micro-correction' "$policy"
-  grep -Fq 'même SHA final' "$policy"
+  grep -Fq 'composition adaptée à la taille du lot' "$policy"
+  grep -Fq 'Éviter les fichiers monolithiques' "$policy"
+  grep -Fq 'audit complet' "$policy"
+  grep -Fq 'une passe Playwright consolidée' "$policy"
+  grep -Fq 'SHA source et servi' "$policy"
 done
 
-grep -Fq 'carte de composition' "$codex_agent"
-grep -Fq 'composants monolithiques' "$codex_policy"
-grep -Fq 'carte de composition' "$claude_agent"
-grep -Fq 'composants monolithiques' "$claude_policy"
+grep -Fq 'composition courte adaptée au périmètre' "$codex_agent"
+grep -Fq 'Éviter les fichiers monolithiques' "$codex_policy"
+grep -Fq 'composition courte' "$claude_agent"
+grep -Fq 'Éviter les fichiers monolithiques' "$claude_policy"
 
 echo "Contrat frontend premium et maintenable: OK"

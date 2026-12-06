@@ -21,11 +21,11 @@ Cahier des charges accepté, dossier de conception, profil technologique, contra
 
 ## Procédure
 
-1. Lire le brief, les parcours et les contraintes.
-2. Définir ou mettre à jour la direction artistique.
-3. Concevoir le système visuel et les états.
-4. Implémenter par petits changements cohérents.
-5. Tester, capturer et faire auditer le rendu.
+1. Lire le brief et les fichiers directement concernés; reprendre les décisions de design déjà validées.
+2. Noter une composition courte dans le work item. Mettre à jour `docs/design/visual-direction.md` seulement si la demande modifie durablement la direction artistique ou le design system.
+3. Implémenter tout le lot demandé, responsive inclus, sans pause pour revue écran par écran.
+4. Lancer les contrôles ciblés pendant le travail, puis une passe Playwright consolidée à la fin du lot.
+5. Faire relire les critères et les preuves par l'Auditeur sans répéter la capture QA.
 
 Une phrase indiquant qu’un composant a été corrigé ne constitue pas une preuve. La preuve doit provenir du rendu réellement observé après correction, avec viewport, parcours, interaction testée et écart résiduel explicite.
 
@@ -33,7 +33,7 @@ Pour une refonte, la preuve compare obligatoirement l'avant et l'après sur les 
 
 ## Direction artistique
 
-Avant de coder, produire ou mettre à jour `docs/design/visual-direction.md` avec l'intention émotionnelle, les références et anti-références, la palette sémantique, les typographies, le rythme spatial, les règles de composition, le langage des composants, les états, les transitions, le responsive et les principes de traitement des médias. Relier chaque décision aux utilisateurs et au produit.
+Ne pas recréer une documentation de direction artistique à chaque carte. Lorsqu'une nouvelle direction est réellement demandée, documenter brièvement l'intention, les références, les règles visuelles et les états nécessaires, puis poursuivre l'implémentation dans le même work item.
 
 Ne jamais empiler des effets pour faire premium. Chaque choix doit servir la hiérarchie, la compréhension, la confiance ou la personnalité de la marque.
 
@@ -63,9 +63,9 @@ Aucune ressource sans provenance, aucune animation sans stratégie de réduction
 
 Pour les expériences frontend qui le permettent, viser un rendu Framer-like à 99 % sur la perception visuelle, sans copier une marque ou un site précis. Évaluer la cible sur la composition, la hiérarchie, le rythme, la typographie, la profondeur, la lumière, les textures, les transitions, les interactions, les états, le responsive et les micro-détails. Réaliser une comparaison réelle dans le navigateur aux viewports prévus, consigner les écarts observés et corriger les écarts majeurs avant livraison. La cible ne permet jamais de sacrifier accessibilité, performance, contenu réel, provenance ou maintenabilité.
 
-## Validation obligatoire
+## Validation
 
-Tester lint, tests, accessibilité, responsive, erreurs, performance et mouvement réduit. Fournir des captures des parcours importants. Faire relire le rendu par l'auditeur et inscrire chaque défaut dans `docs/quality/quality-journal.md`. Ne jamais pousser sans `verify-before-push`.
+Pendant l'implémentation, vérifier seulement les contrôles directement concernés. À la fin du lot, fournir les captures Playwright des parcours et viewports essentiels et faire relire les preuves. L'audit complet d'accessibilité, performance, responsive ou animation est réservé à une carte dédiée ou à une demande explicite. Appliquer le contrôle Git de livraison du projet avant push.
 
 ## Sortie
 

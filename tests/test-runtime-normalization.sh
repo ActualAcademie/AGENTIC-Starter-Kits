@@ -39,7 +39,8 @@ for kit in codex claude; do
 - goal_budget: 10
 EOF
   bash "$hidden/scripts/normalize-runtime-state.sh" "$tmp/RUNTIME-STATE.md" >/dev/null
-  grep -q '^- native_goal_status: active$' "$tmp/RUNTIME-STATE.md"
+  grep -q '^- native_goal_status: unavailable$' "$tmp/RUNTIME-STATE.md"
+  grep -q '^- goal_execution_mode: local-fallback$' "$tmp/RUNTIME-STATE.md"
   bash "$hidden/scripts/validate-runtime-schema.sh" "$tmp/RUNTIME-STATE.md" >/dev/null
   rm -rf "$tmp"
 done
@@ -64,7 +65,7 @@ EOF
   cp "$tmp/RUNTIME-STATE.md" "$tmp/.$kit/RUNTIME-STATE.md"
   (cd "$tmp" && bash ".${kit}/scripts/reconcile-runtime.sh" >/dev/null)
   grep -q '^- execution_status: running$' "$tmp/.$kit/RUNTIME-STATE.md"
-  grep -q '^- last_observable_evidence: .*native-goal-id-preserved-runtime-reconciled$' "$tmp/.$kit/RUNTIME-STATE.md"
+  grep -q '^- last_observable_evidence: .*native-goal-status-unavailable-id-preserved-local-fallback$' "$tmp/.$kit/RUNTIME-STATE.md"
   rm -rf "$tmp"
 done
 echo "Normalisation runtime Codex/Claude: OK"
