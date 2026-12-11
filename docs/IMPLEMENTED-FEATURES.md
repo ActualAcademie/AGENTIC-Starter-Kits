@@ -6,7 +6,31 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.10` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.14` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.14
+
+- Les gardes, contrôles de reprise et validateurs lisent la dernière occurrence d'une clé runtime historique sans interrompre le script sur un `SIGPIPE`.
+- Des tests isolés vérifient les runtimes anciens aux entrées répétées pour Codex et Claude.
+
+## Version 2.1.12
+
+- Persiste les questions utilisateur par identifiant stable, réaffiche le même choix après une interruption et conserve un statut vérifiable de livraison texte.
+- Réconcilie le Goal natif sans transformer un Goal indisponible ou arrêté en statut `active`; le mode local de secours est distinct et une pause utilisateur explicite reste respectée.
+- Maintient la sécurité pendant une réponse attendue: lecture indépendante autorisée, mutations et commandes composées refusées.
+- Vérifie une preuve Playwright avec le SHA source et servi, le build, l'image, le service, la route, le viewport et l'artefact capture.
+- Refuse de présenter des données synthétiques, des interceptions ou un HTTP 200 comme preuve d'un parcours authentifié.
+- Réserve le dossier complet de conception à l'initialisation et aux work items de conception; les features existantes n'actualisent que les décisions touchées.
+- Réduit le temps des refontes multi-écrans avec un brief visuel unique, l'implémentation groupée et une revue Playwright finale.
+- Évite qu'un preflight global bloque une feature sur une readiness sans lien avec le work item actif.
+- Réduit les validations frontend répétées en groupant desktop et responsive et en retestant seulement les éléments affectés.
+
+## Version 2.1.11
+
+- Aligne les consignes de promotion Git sur une PR vers `dev` après la fin de la carte; la promotion vers `main` exige une demande explicite.
+- Exige que tous les contrôles CI requis soient terminés et verts avant fusion.
+- Uniformise les quatre étapes du suivi entre GitHub Projects et Trello, en préservant les champs natifs de GitHub et les noms français des listes Trello.
+- Réécrit les guides d'installation, de contribution, de compatibilité et la carte documentaire; consolide l'historique des versions publiées depuis les tags.
 
 ## Version 2.1.10
 

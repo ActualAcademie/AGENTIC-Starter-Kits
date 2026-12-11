@@ -1,5 +1,34 @@
 ## Unreleased
 
+## 2.1.14 - 2026-12-11
+
+- Corrige la lecture des runtimes historiques à clés répétées dans les gardes et validateurs; la dernière valeur est lue sans pipeline `sed | head` susceptible de s'arrêter sur `SIGPIPE`.
+- Ajoute des scénarios Codex et Claude couvrant les anciennes entrées mixtes et les valeurs canoniques les plus récentes.
+
+## 2.1.13 - 2026-12-10
+
+- Corrige la libération des verrous de démarrage Codex et Claude, qui restaient bloqués par leur fichier PID.
+- Récupère les verrous périmés en vérifiant le processus propriétaire, sans supprimer les verrous actifs ou ambigus.
+- Place le verrou de synchronisation hors du dossier remplacé par `rsync --delete` et ajoute un délai borné avec diagnostic exploitable.
+
+## 2.1.12 - 2026-12-06
+
+- Stabilise les questionnaires interactifs avec une clé persistante, l'affichage complet des choix, le réaffichage idempotent et la preuve de livraison en secours texte.
+- Conserve le statut réel du Goal natif sans le déclarer actif à partir d'un identifiant local; le fallback est explicite et respecte une pause réellement demandée.
+- Autorise uniquement les lectures indépendantes sûres pendant l'attente utilisateur et maintient les mutations dépendantes sous verrou.
+- Lie les preuves Playwright au SHA servi, au build, à la route, au viewport et à la capture réelle; refuse les preuves périmées et distingue le rendu synthétique de l'authentification réelle.
+- Réserve le dossier de conception complet à l'initialisation et aux cartes dédiées; les features cadrées ne rouvrent que les décisions touchées.
+- Réalise les refontes multi-écrans depuis un brief visuel unique, avec implémentation groupée et une revue Playwright finale.
+- Empêche le preflight de bloquer les features en cours sur une readiness globale sans rapport avec le work item.
+- Regroupe les contrôles responsive en fin de lot et limite les revalidations aux routes et états touchés.
+
+## 2.1.11 - 2026-12-04
+
+- Aligne les consignes de promotion Git pour réserver `main` à une demande explicite et interdire toute fusion avant la fin réussie de la CI requise.
+- Unifie les statuts à quatre étapes pour GitHub Projects et Trello, avec les noms natifs GitHub préservés et les listes Trello en français.
+- Réécrit les guides d'installation et de contribution, clarifie les limites de compatibilité et restaure un historique de versions dédupliqué à partir des tags.
+- Met à jour la carte documentaire et les contrats de clôture pour le gestionnaire de suivi sélectionné.
+
 ## 2.1.10 - 2026-12-04
 
 - Limite à 30 secondes par défaut la synchronisation du kit au démarrage, l’exécute dans un groupe de processus isolé et arrête aussi ses descendants avant le fallback local.

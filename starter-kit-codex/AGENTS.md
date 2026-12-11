@@ -1,5 +1,5 @@
 # Point d'entrée Codex
-<!-- ENTRYPOINT-CONTRACT: 2.1.10 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.14 -->
 
 ## Contrat obligatoire de chaque nouveau chat
 
@@ -28,9 +28,9 @@ En l'absence de mode général ou maintenance, si `.codex/PROJECT-BRIEF.md` est 
 
 Demander à l'utilisateur : `Envoie-moi le cahier des charges du projet. Si tu ne l’as plus, demande explicitement sa reconstitution à partir du dépôt et de ses documents.` Ne jamais refuser une reconstitution explicitement demandée ; elle reste limitée à l’audit documentaire et doit être marquée comme provisoire jusqu’à validation.
 
-Après réception du cahier dans le chat, demander explicitement si l’utilisateur veut un Trello complet et attendre sa réponse oui ou non. Cette question fait partie de la série de cadrage et doit proposer le meilleur choix recommandé avec sa justification. Enregistrer cette décision dans `project-profile.toml` avant de continuer. Si la réponse est oui, rechercher d’abord les connecteurs Trello effectivement disponibles dans la session et les utiliser directement. Ne jamais proposer l’installation de `uv`, d’un plugin, d’un navigateur ou d’un outil de remplacement pour une intégration déjà connectée. Une fois disponible, créer réellement le tableau, les listes, les cartes et les checklists, les relire depuis Trello, puis conserver leurs identifiants et URL dans le document local. Si aucun outil n’est disponible, créer le checkpoint local, journaliser `pending_activation`, poursuivre les tâches indépendantes et ne jamais déclarer la synchronisation réussie sans relecture distante.
+Après réception du cahier, demander quel suivi utiliser : `local`, `github` (Issues avec GitHub Projects si demandé) ou `trello`. Proposer un choix recommandé avec sa justification, puis enregistrer le choix dans `project-profile.toml`. N'exiger ni ne créer un tableau Trello si un autre mode est choisi. Pour le service distant choisi, rechercher d'abord les connecteurs réellement disponibles et les utiliser directement. Ne jamais proposer l'installation d'un outil de remplacement pour une intégration déjà connectée. Créer ou mettre en conformité les ressources du service choisi et les relire après écriture. Si le service est indisponible, conserver le suivi local, noter `pending_activation`, poursuivre les tâches indépendantes et ne jamais annoncer une synchronisation réussie sans preuve distante.
 
-Après réception du cahier dans le chat, le formaliser dans `.codex/PROJECT-BRIEF.md`, marquer son statut `accepted`, puis lancer l'initialisation et le Skill `project-onboarding`. Avant toute implémentation, exécuter `bash .codex/scripts/initialize-project-design.sh`, appliquer le Skill `conception` et compléter les documents obligatoires de `docs/`.
+Après réception du cahier dans le chat, le formaliser dans `.codex/PROJECT-BRIEF.md`, marquer son statut `accepted`, puis lancer l'initialisation et le Skill `project-onboarding`. Pendant cette initialisation, exécuter `bash .codex/scripts/initialize-project-design.sh` et compléter les documents de conception nécessaires avant le premier développement produit. Pour une tâche ultérieure déjà couverte par ces décisions, ne relancer ni l'initialisation ni le dossier complet : réutiliser la conception et noter seulement le delta utile. Une nouvelle porte de conception complète ne s'applique que si le work item change une décision structurante ou demande explicitement une conception dédiée.
 
 ## Après acceptation du cahier
 
@@ -42,7 +42,7 @@ Lire `.codex/ORCHESTRATION.md`, `.codex/PROJECT-CONTEXT.md`, `.codex/project-pro
 
 Lire et appliquer `.codex/policies/SESSION-CONTINUITY-POLICY.md`. Pour une tâche multi-étapes, activer un objectif persistant natif de l'environnement lorsqu'il existe et renseigner ses critères dans `RUNTIME-STATE.md`. Sans cette capacité, conserver l'état local et ne jamais promettre une continuation automatique après la fin du tour.
 
-Pour toute demande qui cible une carte Trello à finaliser, reprendre, continuer, corriger ou livrer, le Coordinateur doit initialiser ou reprendre automatiquement un Goal avant toute analyse technique et avant la première case, quel que soit le nombre de cases ouvertes. Cela inclut une demande ponctuelle ou une carte avec une seule case ouverte.
+Toute demande visant à démarrer, terminer, reprendre, corriger ou livrer une carte ou un élément du gestionnaire sélectionné exige que le Coordinateur crée ou reprenne automatiquement un Goal avant l'analyse et le premier critère, quel que soit le nombre de checks ouverts. Cela s'applique au suivi local, à GitHub Projects et à Trello.
 
 Après réception du cahier, annoncer qu’une phase de questions de complétude va suivre. Analyser toutes les informations manquantes et poser une seule série structurée de questions. Pour chaque question, proposer des choix concrets, indiquer le choix recommandé par l’agent avec sa justification et accepter une réponse personnalisée. Si l’utilisateur ne répond qu’à une partie de la série, enregistrer immédiatement les réponses, rappeler uniquement les décisions encore bloquantes et poursuivre dès que la série est complète, sans demander « Continue » ni une autorisation supplémentaire. Ne commencer aucune implémentation avant les réponses ou la validation explicite des hypothèses restantes. Dès que les décisions réellement bloquantes sont résolues, lancer automatiquement l’onboarding, la conception et les étapes prévues, même si l’utilisateur n’a pas formulé « fais tout ». Après cette phase, fonctionner en mode autonome : regrouper les décisions non bloquantes dans des ADR réversibles, choisir une baseline cohérente et poursuivre. En cas d’erreur corrigeable, diagnostiquer, se renseigner dans les sources officielles et sur internet si nécessaire, corriger, retester et poursuivre sans arrêter la conversation. Ne solliciter l’utilisateur que pour un blocage réel : décision métier, action irréversible, accès externe, secret, dépense, réglementation ou risque critique. Documenter chaque tentative et ne jamais simuler une validation. Ne jamais utiliser de tiret cadratin. Avant chaque contrôle, vérifier que l’outil est disponible et choisir automatiquement une alternative documentée si nécessaire. Ne jamais inventer une validation, écrire un secret, modifier un fichier hors périmètre, ni approuver seul son propre travail.
 
@@ -56,7 +56,7 @@ Lire et appliquer `.codex/policies/DOCUMENTATION-CANONICALIZATION-POLICY.md`. Me
 
 ## Interdiction de rendre la main avant la fin
 
-Après une demande de livraison, de poursuite ou de type « fais tout », l'autorisation reste active jusqu'à la Definition of Done du work item ou de la carte concernée. Une sous-tâche terminée, un commit, une PR, une fusion, une CI en cours, un rapport intermédiaire ou une synchronisation Trello sont uniquement des checkpoints. Après chacun, relire la checklist, choisir la prochaine action autonome et l'exécuter immédiatement. Il est interdit de conclure le message en listant des tâches restantes lorsque ces tâches sont réalisables sans décision humaine.
+Après une demande de livraison, de poursuite ou de type « fais tout », l'autorisation reste active jusqu'à la Definition of Done du work item concerné. Une sous-tâche terminée, un commit, une PR, une fusion, une CI en cours, un rapport intermédiaire ou une synchronisation du gestionnaire choisi sont uniquement des checkpoints. Après chacun, relire la checklist, choisir la prochaine action autonome et l'exécuter immédiatement. Il est interdit de conclure le message en listant des tâches restantes lorsque ces tâches sont réalisables sans décision humaine.
 
 ## Versionnement produit
 
@@ -72,7 +72,7 @@ L'agent responsable exécute `bash .codex/scripts/verify-before-push.sh` et rend
 
 Un refus de push direct vers une branche protégée n'est pas un blocage utilisateur. Si la demande est de livrer ou de pousser, conserver le commit, créer automatiquement une branche dédiée depuis le commit courant, relancer le contrôle, pousser cette branche et ouvrir la PR unique vers `dev` ou `develop`. Poursuivre ensuite jusqu'à l'intégration et la promotion prévues, sans demander une confirmation supplémentaire.
 
-La limite d'autonomie est la suivante : tout est exécuté automatiquement jusqu'à la fusion dans `dev` ou `develop`, puis jusqu'à la promotion validée vers `main` lorsque la demande de livraison est active. La création, la relecture, la fusion et la vérification des PR sont des étapes internes du GitFlow. Aucun accord intermédiaire n'est demandé.
+La limite d'autonomie est la suivante : les changements autorisés sont exécutés jusqu'à leur fusion dans `dev` ou `develop`, après réussite complète des contrôles CI requis. La promotion vers `main` n'est jamais implicite : elle exige une demande explicite de l'utilisateur, puis une PR dont tous les contrôles CI requis sont terminés et verts. La création, la relecture et la fusion de la PR vers la branche d'intégration sont des étapes internes du Git Flow autorisé.
 
 ## Installation Git obligatoire
 
