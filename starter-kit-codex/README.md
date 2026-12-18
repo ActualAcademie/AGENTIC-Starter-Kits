@@ -1,8 +1,8 @@
 # Agentic Starter Kit pour Codex
 
-<!-- Version: 2.1.14 -->
+<!-- Version: 2.1.15 -->
 
-La version 2.1.14 corrige la libération des verrous de démarrage et la reprise des synchronisations partagées après arrêt inattendu.
+La version 2.1.15 utilise le kit installé si la vérification réseau échoue, tente GitHub CLI en secours et espace les nouvelles tentatives.
 
 Le kit transforme Codex en Coordinateur de projet. Il charge les règles du projet, route le travail vers des agents spécialisés, conserve un état de reprise et vérifie les preuves de livraison. Les agents spécialisés restent dans leur domaine; le Coordinateur planifie, intègre et suit le flux.
 
@@ -48,6 +48,10 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 - [Rôles des agents](.codex/SPECIALIST-AGENTS.md)
 - [Politiques Codex](.codex/policies/)
 - [Skills disponibles](.codex/skills/)
+
+## Contrôle avant push
+
+Le contrôle valide le registre du work item en mode pré-push. Avant le push, seules les portes d’intégration (`integration-gate`) et de livraison (`delivery-gate`) peuvent rester `pending` : leurs preuves apparaissent après le push, la PR, la CI verte et la fusion. Toutes les portes locales doivent déjà être prouvées. La clôture relance le validateur en mode strict et exige alors toutes les preuves de livraison.
 
 ## Limites importantes
 
