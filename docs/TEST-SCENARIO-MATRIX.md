@@ -87,6 +87,10 @@ Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle 
 | Langfuse | Langfuse est activé ou sa configuration change | Une trace non sensible est reçue; l'absence de clés ou d'instance reste explicitement non activée |
 | Trello | Trello est choisi ou une carte est modifiée | Écriture puis relecture complète; connecteur prioritaire et navigateur en complément |
 | Navigateur | Le projet ou la preuve exige une interaction web | Réutilisation de la session autorisée, tâches bornées et fermeture propre après l'usage |
+| Navigateur | outil de contrôle absent du catalogue | Le binaire installé ne prouve pas le contrôle. Le kit inspecte les capacités et choisit une voie adaptée, vérifiée en CI et en sandbox. |
+| Navigateur | onglet utilisateur périmé | Le Coordinateur relit l'inventaire, rattache l'onglet existant par l'API disponible et tente un contrôle en lecture seule. |
+| Navigateur | Playwright local ne prouve pas le contrôle de Chrome utilisateur | Les captures locales prouvent uniquement le rendu. La session personnelle reste non vérifiée. |
+| Navigateur | deux échecs identiques | Le kit arrête la répétition, isole l'action dépendante et poursuit les autres travaux. |
 
 Les connecteurs externes ne doivent jamais écrire dans des comptes de production pour une simple simulation. Utiliser des adaptateurs simulés pour les tests automatisés et réserver les vérifications réelles aux intégrations explicitement actives.
 
