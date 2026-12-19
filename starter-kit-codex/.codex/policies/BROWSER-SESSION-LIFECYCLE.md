@@ -22,3 +22,11 @@ Si la session ne peut pas être fermée proprement, enregistrer la cause, l'URL 
 ## Fin de Goal
 
 Avant `complete`, `needs-review` ou `blocked`, exécuter une revue de sessions : `browser_session_status = closed` ou `not-required`, aucun onglet sensible ouvert, aucune action externe en attente et preuve de fermeture enregistrée. Une session laissée ouverte par commodité est une non-conformité.
+
+## Vérification et récupération du contrôle
+
+Avant l'ouverture, relire l'inventaire des capacités navigateur de la session et réutiliser la session existante quand elle est accessible. Enregistrer l'identifiant réel du navigateur et de l'onglet, pas une supposition issue d'un tour précédent.
+
+Si une opération échoue, appliquer `TOOL-DISCOVERY-POLICY.md`. Réattacher ou sélectionner l'onglet existant avec l'API disponible, puis vérifier une lecture simple. Ne fermer la session utilisateur que lorsque l'opération est terminée et que cette session est contrôlée par l'agent. Ne jamais tuer le navigateur de l'utilisateur pour réparer son outil de contrôle.
+
+Si aucun outil de contrôle n'est fourni par la session, une installation locale du navigateur ne rétablit pas cette intégration. Choisir la voie de repli selon la preuve attendue et conserver la session utilisateur comme non vérifiée. Une tâche qui dépend exclusivement de cette session reste isolée, avec ses éléments indépendants poursuivis et un seul checkpoint réutilisable.

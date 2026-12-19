@@ -20,6 +20,7 @@
 - `policies/DOCUMENTATION-LANGUAGE-POLICY.md` impose la qualité et la langue des documents techniques.
 - `policies/PROJECT-TRACKER-VISUAL-SYSTEM.md` définit les statuts, étiquettes et règles communes au gestionnaire sélectionné; `policies/TRELLO-VISUAL-SYSTEM.md` précise les particularités de Trello.
 - `policies/BROWSER-SESSION-LIFECYCLE.md` impose l'ouverture ciblée, la réutilisation sûre et la fermeture des sessions navigateur.
+- `policies/TOOL-DISCOVERY-POLICY.md` impose la recherche multi-voies et la récupération bornée, y compris pour l'outil de contrôle navigateur.
 - `policies/TRELLO-START-STATE.md` décrit l’état initial et la synchronisation adaptée au gestionnaire configuré.
 
 ## Attentes de qualité

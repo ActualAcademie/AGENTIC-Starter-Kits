@@ -1,6 +1,9 @@
-## Unreleased
+## 2.1.16 - 2026-12-18
 
-- Rend le démarrage résilient aux échecs de vérification réseau : tente curl puis GitHub CLI, utilise le kit local avec un diagnostic exploitable et espace les nouvelles tentatives.
+- Rend la récupération du contrôle navigateur concrète et commune à Codex et Claude, avec distinction entre navigateur installé, Playwright, capacité réellement exposée, session et permissions.
+- Répare ou réattache uniquement la session et l'onglet ciblés, puis effectue une vérification bornée sans fermer la session utilisateur ni interrompre la conversation.
+- Choisit Playwright, un connecteur ou une API selon la preuve attendue et interdit de présenter une voie alternative comme contrôle de Chrome utilisateur.
+- Ajoute des scénarios de non-régression pour l'intégration absente, l'onglet périmé, la preuve Playwright et l'arrêt des tentatives répétitives.
 
 ## 2.1.15 - 2026-12-18
 
