@@ -6,7 +6,14 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.15` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.16` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.16
+
+- Distingue dans Codex et Claude le navigateur installé, Playwright, l'intégration de contrôle exposée par la session, la session connectée et les permissions.
+- Répare une session ou un onglet seulement par les fonctions documentées et vérifie le résultat par une action observable en lecture seule.
+- Utilise un fallback qui correspond à la preuve demandée et ne prétend jamais qu'une capture Playwright ou une API a contrôlé la session Chrome de l'utilisateur.
+- Ajoute des contrôles de contrat et des scénarios de panne navigateur aux tests du dépôt.
 
 ## Version 2.1.15
 
