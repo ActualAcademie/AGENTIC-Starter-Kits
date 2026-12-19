@@ -59,6 +59,10 @@ Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle 
 | Ordre et dépendances | L'agent commence le premier item prêt et ne saute pas une dépendance | CI + Sandbox | Séquence, statuts et dépendances observés |
 | Périmètre du cahier | Aucun critère ou item n'est ajouté pour une fonction non prévue | CI + Sandbox | Comparaison au périmètre et aux décisions |
 | Passage à terminé | Tous les critères, preuves, docs requises et livraison sont vérifiés | CI + Conditionnel | Checklist relue et état final |
+| Manifeste GitHub Projects ou Trello | Refus avant écriture si colonnes, ordre, labels, descriptions, priorités ou checklist sont incomplets | CI | tests de `test_github_project_workflow.py` |
+| Relecture distante après écriture | Refus si le contenu est tronqué, si l'étiquette n'est pas attachée ou si la lecture précède la dernière écriture | CI | scénarios de relevé distant dans `test_github_project_workflow.py` |
+| Issue GitHub planifiée | Refus si elle reste en brouillon ou n'est pas liée au Project | CI | scénario Issue brouillon ou non reliée |
+| Clôture de carte | Refus de `Done` si une case reste ouverte, si la livraison n'est pas prouvée ou si la preuve de clôture manque | CI | scénarios de clôture du validateur
 
 ## Hooks, qualité et livraison
 
@@ -83,6 +87,10 @@ Cette matrice décrit les comportements attendus des kits Codex et Claude. Elle 
 | Langfuse | Langfuse est activé ou sa configuration change | Une trace non sensible est reçue; l'absence de clés ou d'instance reste explicitement non activée |
 | Trello | Trello est choisi ou une carte est modifiée | Écriture puis relecture complète; connecteur prioritaire et navigateur en complément |
 | Navigateur | Le projet ou la preuve exige une interaction web | Réutilisation de la session autorisée, tâches bornées et fermeture propre après l'usage |
+| Navigateur | outil de contrôle absent du catalogue | Le binaire installé ne prouve pas le contrôle. Le kit inspecte les capacités et choisit une voie adaptée, vérifiée en CI et en sandbox. |
+| Navigateur | onglet utilisateur périmé | Le Coordinateur relit l'inventaire, rattache l'onglet existant par l'API disponible et tente un contrôle en lecture seule. |
+| Navigateur | Playwright local ne prouve pas le contrôle de Chrome utilisateur | Les captures locales prouvent uniquement le rendu. La session personnelle reste non vérifiée. |
+| Navigateur | deux échecs identiques | Le kit arrête la répétition, isole l'action dépendante et poursuit les autres travaux. |
 
 Les connecteurs externes ne doivent jamais écrire dans des comptes de production pour une simple simulation. Utiliser des adaptateurs simulés pour les tests automatisés et réserver les vérifications réelles aux intégrations explicitement actives.
 

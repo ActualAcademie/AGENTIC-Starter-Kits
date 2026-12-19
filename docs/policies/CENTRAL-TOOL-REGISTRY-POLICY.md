@@ -17,3 +17,5 @@ Le registre central est la source de vérité des outils réutilisables par les 
 ## Contrôle obligatoire
 
 `bash scripts/verify-central-tool-registry.sh` vérifie les deux manifestes, les doublons, les commandes déclarées et la parité Codex/Claude. La CI exécute ce contrôle avant toute livraison.
+
+Le registre peut installer Playwright et les navigateurs nécessaires aux tests locaux après le consentement prévu. Il ne peut pas ajouter une intégration de contrôle navigateur absente du catalogue actif de Codex ou Claude. Les agents vérifient séparément le binaire, le paquet, l'outil exposé, la session et ses permissions. Une installation de Playwright ne répare pas une intégration native manquante.

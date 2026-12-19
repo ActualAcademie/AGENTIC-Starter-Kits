@@ -1,8 +1,9 @@
 # Agentic Starter Kit pour Claude Code
 
-<!-- Version: 2.1.14 -->
+<!-- Version: 2.1.16 -->
+Le contrôle navigateur est diagnostiqué séparément du navigateur installé. Le kit réattache une session existante quand il le peut et sélectionne une solution de repli qui ne prétend pas contrôler Chrome utilisateur.
 
-La version 2.1.14 corrige la libération des verrous de démarrage et la reprise des synchronisations partagées après arrêt inattendu.
+La version 2.1.16 utilise le kit installé si la vérification réseau échoue, tente GitHub CLI en secours et espace les nouvelles tentatives.
 
 Le kit transforme Claude Code en Coordinateur de projet. Il charge les règles du projet, route le travail vers des agents spécialisés, conserve un état de reprise et vérifie les preuves de livraison. Les agents spécialisés restent dans leur domaine; le Coordinateur planifie, intègre et suit le flux.
 
@@ -30,12 +31,14 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 
 - **Coordinateur** : comprend la demande, maintient le Goal, choisit les spécialistes, assemble leurs résultats et assure le Git Flow.
 - **Spécialistes** : réalisent uniquement les tâches de leur domaine et fournissent des preuves réelles.
-- **Suivi** : local, GitHub Projects ou Trello selon `tracking.mode` dans le profil du projet.
+- **Suivi** : local, GitHub Projects ou Trello selon `tracking.mode` dans le profil du projet. Les synchronisations distantes passent par un manifeste et une relecture vérifiée avec `.claude/scripts/validate-project-tracker.py`.
 - **Validation** : contrôles rapides ciblés pendant l'implémentation; audits complets à la fin de la carte, sur demande ou dans une carte d'audit dédiée.
 - **Installation d'outils** : vérifie d'abord le registre partagé; demande le consentement avant toute installation.
 - **Livraison** : branche dédiée et PR unique vers `dev`; la promotion vers `main` exige une demande explicite et des contrôles CI requis entièrement verts.
 
 ## Documentation utile
+
+- [Convention commune GitHub Projects et Trello](.claude/policies/PROJECT-TRACKER-VISUAL-SYSTEM.md)
 
 - [Présentation générale](../README.md)
 - [Carte de tous les documents](../DOCUMENTATION-MAP.md)
@@ -47,8 +50,16 @@ Joignez le cahier des charges, ou demandez explicitement sa reconstitution à pa
 - [Politiques Claude Code](.claude/policies/)
 - [Skills disponibles](.claude/skills/)
 
+## Contrôle avant push
+
+Le contrôle valide le registre du work item en mode pré-push. Avant le push, seules les portes d’intégration (`integration-gate`) et de livraison (`delivery-gate`) peuvent rester `pending` : leurs preuves apparaissent après le push, la PR, la CI verte et la fusion. Toutes les portes locales doivent déjà être prouvées. La clôture relance le validateur en mode strict et exige alors toutes les preuves de livraison.
+
 ## Limites importantes
 
 Le kit ne modifie pas l'orchestrateur Claude Code et ne peut pas garantir qu'une plateforme native relance un Goal après la fin d'un tour. Les hooks appliquent les contrôles que Claude Code expose; leur approbation dépend de l'interface et de la configuration de l'utilisateur. Une règle de documentation ne remplace jamais une preuve d'exécution. Les connecteurs, le navigateur, les accès distants et les workflows CI ne sont utilisés que s'ils sont disponibles et autorisés.
 
 La version affichée est maintenue avec `VERSION` et `.claude/KIT.toml`. Consulter [VERSIONING.md](../VERSIONING.md) pour les changements et releases.
+
+## Clôture automatique du runtime
+
+Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.

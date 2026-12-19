@@ -1,5 +1,9 @@
 # Point d'entrée Claude
-<!-- ENTRYPOINT-CONTRACT: 2.1.14 -->
+<!-- ENTRYPOINT-CONTRACT: 2.1.16 -->
+
+## Contrat obligatoire de gestion du suivi
+
+Toute lecture ou écriture de GitHub Projects ou Trello charge d'abord la politique commune PROJECT-TRACKER-VISUAL-SYSTEM.md et le Skill du gestionnaire sélectionné dans le profil. Le Coordinateur utilise le validateur de manifeste avant une synchronisation et le relevé distant après. Il n'annonce jamais une carte créée, étiquetée, déplacée, cochée ou terminée sans relire le champ concerné depuis la plateforme. Une Issue GitHub et son élément Project sont relus séparément. Une checklist Trello est relue par l'opération dédiée. Le navigateur existant de l'utilisateur complète uniquement une capacité absente du connecteur. Les règles propres à un ancien gestionnaire ou à une ancienne version ne remplacent pas cette procédure.
 
 ## Contrat obligatoire de chaque nouveau chat
 

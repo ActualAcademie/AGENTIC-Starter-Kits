@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle : **2.1.14**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle **2.1.16**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.14-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.16-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -22,6 +22,9 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - Les tâches indépendantes continuent sans boucle globale ni demande artificielle de « continue ».
 - `blocked` est réservé à une dépendance externe réellement inaccessible ou à une décision humaine indispensable.
 - Une conclusion exige des preuves, un état runtime cohérent et une livraison vérifiée.
+- Avant push, le registre exige des preuves pour toutes les portes locales. Seules les portes d’intégration et de livraison peuvent rester `pending` jusqu’aux preuves du push, de la PR, de la CI verte et de la fusion. La clôture exige alors toutes les portes vérifiées.
+- Une vérification réseau indisponible ne bloque pas le démarrage : le kit installé est validé, le diagnostic est conservé et les tentatives sont espacées. GitHub CLI est essayé après l’échec de la source `raw.githubusercontent.com`.
+- Un échec du contrôle navigateur déclenche un diagnostic de la capacité exposée, de la session et de l'onglet. La réparation est bornée et le fallback respecte la preuve attendue.
 - Les verrous de démarrage et de synchronisation sont libérés par leur propriétaire, récupérés s'ils sont périmés et conservés s'ils sont actifs ou ambigus; la synchronisation reste bornée et diagnostiquée.
 - La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 
@@ -135,6 +138,8 @@ Le suivi est choisi explicitement dans `[tracking].mode` : `local`, `github` ou 
 
 Les règles de contenu, labels, priorités, colonnes, checklists, commentaires, relecture et statut sont communes aux modes GitHub Projects et Trello. Une carte ou Issue n'est jamais créée sans description détaillée, propriétaire, périmètre, dépendances, critères d'acceptation, preuves attendues et Definition of Done.
 
+Avant une synchronisation, le Coordinateur valide un manifeste de cartes. Après le lot, il compare ce manifeste à un relevé réellement relu du service avec un validateur fourni dans les deux distributions. Une carte absente, tronquée, sans labels, mal placée, restée en brouillon ou prématurément terminée fait échouer ce contrôle.
+
 Le suivi utilise quatre étapes : prévu, en cours, en revue et terminé. GitHub Projects conserve `Backlog`, `In progress`, `Review` et `Done`; Trello utilise `À faire`, `En cours`, `À vérifier` et `Terminé`. Sur GitHub Projects, `Review` est rouge et `Done` violet lorsque les options natives le permettent. Les labels de blocage, de priorité ou de domaine restent distincts du statut.
 
 ## Conception, audits et tests
@@ -178,3 +183,7 @@ L'updater est désactivé par défaut avec `--updates off`. Les modes `dispatch`
 - [README Claude Code](starter-kit-claude/README.md)
 
 Toute modification du kit doit mettre à jour la documentation concernée, les tests, le changelog et le versionnement dans le même work item.
+
+## Clôture automatique du runtime
+
+Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.
