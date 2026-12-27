@@ -6,7 +6,41 @@ Ce document est la référence synthétique du comportement livré par les kits.
 
 | Élément | État | Preuve |
 |---|---|---|
-| Version actuelle | `2.1.16` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+| Version actuelle | `2.1.22` | `VERSION`, `starter-kit-codex/.codex/KIT.toml`, `starter-kit-claude/.claude/KIT.toml` |
+
+## Version 2.1.22
+
+- Les scripts d'entrée Codex et Claude suivent leur propre lien symbolique jusqu'au registre partagé avant de résoudre la racine du kit.
+- Les portes de démarrage peuvent donc valider et réparer le lien d'entrée du projet sans interpréter le lien projet comme le fichier actif du kit.
+- Une régression couvre l'invocation symbolique des deux réparateurs.
+
+## Version 2.1.20
+
+- Le contrôle de version distante essaie raw, GitHub CLI, puis un fetch Git profond limité dans le temps.
+- La synchronisation récupère l’archive du commit vérifié via Git lorsque l’archive HTTP échoue. Elle refuse d’appliquer le contenu si la version lue du commit ne correspond plus à la version vérifiée.
+- En cas d’échec de tous les transports, le kit installé est conservé et les tentatives restent bornées.
+- Des tests isolés couvrent les deux kits, l’échec des points d’accès HTTP, le secours Git d’archive et la cohérence de version.
+
+## Version 2.1.19
+
+- Les portes de démarrage Codex et Claude appellent un réparateur commun du point d’entrée au lieu d’éditer directement `AGENTS.md` ou `CLAUDE.md` avec `sed -i`.
+- En installation shared, le réparateur actualise seulement une cible connue du registre puis remplace atomiquement son marqueur; un lien extérieur est préservé et signalé.
+- Les validateurs vérifient l’unicité et la valeur exacte du marqueur, ainsi que la cible physique du lien symbolique.
+- Un test isolé couvre le lien shared ancien, le marqueur périmé sur sa cible et l’entrée régulière pour les deux kits.
+
+## Version 2.1.18
+
+- Sépare les capacités GitHub utilisées pour télécharger le kit, lire une Issue, modifier un Project ou publier une branche.
+- Empêche de créer un Goal doublon sur la seule absence d'un enregistrement runtime et exige la relecture native avant création.
+- N'annonce un rattachement à une Issue qu'après avoir relu le dépôt, le numéro et le contenu par une voie vérifiée.
+- Conserve un statut local `pending-verification` si l'Issue n'est pas accessible, sans créer de doublon ni arrêter les tâches indépendantes.
+
+## Version 2.1.17
+
+- La livraison du manifeste après synchronisation réutilise une branche locale dédiée seulement si elle ne contient que le changement attendu.
+- Si cette branche est déjà utilisée ou contient d'autres changements, une branche de récupération isolée est créée sans réinitialiser ni supprimer le travail existant.
+- Une PR déjà ouverte pour la branche est détectée pour éviter les créations en double.
+- Les comportements sont couverts par des scénarios exécutables Codex/Claude avec un dépôt distant local temporaire.
 
 ## Version 2.1.16
 

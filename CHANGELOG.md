@@ -1,3 +1,41 @@
+## 2.1.22 - 2026-12-20
+
+- Corrige la résolution du chemin physique des scripts de réparation lorsqu'ils sont invoqués via un lien symbolique depuis une installation shared Codex ou Claude.
+- Répare le point d'entrée de projet géré sans le remplacer par un fichier local et ajoute une régression des deux orchestrateurs.
+
+## 2.1.21 - 2026-12-20
+
+- Corrige la résolution de la racine Git dans l’auto-réparation runtime Codex et Claude pour éviter la concaténation de chemins.
+- Rend les scripts auto-repair exécutables afin que SessionStart lance réellement la réparation du runtime.
+- Ajoute une régression couvrant le contexte Git, les permissions de script et les deux orchestrateurs.
+
+## 2.1.20 - 2026-12-20
+
+- Ajoute un secours par fetch Git limité dans le temps pour lire la version distante et récupérer le kit lorsque raw.githubusercontent.com, GitHub CLI ou l’archive HTTP échouent.
+- Vérifie que la version du commit récupéré correspond à celle déjà contrôlée avant d’appliquer les fichiers.
+- Conserve le kit local en cas d’échec et nettoie les répertoires temporaires; couvre les chemins de contrôle et d’archive pour Codex et Claude.
+
+## 2.1.19 - 2026-12-20
+
+- Remplace l'édition in-place risquée des points d'entrée partagés par une réparation atomique de leur cible régulière.
+- Répare les liens symboliques managed qui pointent vers une ancienne version et préserve tout lien externe au registre partagé.
+- Rend les validateurs Codex et Claude stricts sur la cible active et sur l'unique marqueur de version.
+- Ajoute des scénarios isolés pour le lien shared périmé, le marqueur périmé et le point d'entrée régulier.
+
+## 2.1.18 - 2026-12-19
+
+- Sépare explicitement la vérification d'accès à la source du kit, aux Issues GitHub, aux Projects, aux PR et au push.
+- Exige une relecture vérifiée d'une Issue avant d'annoncer qu'un Goal lui est rattaché; garde une référence locale en attente sans dupliquer l'Issue.
+- Vérifie le Goal natif dans son scope avant création; l'absence d'une entrée runtime seule ne permet pas de créer un Goal supplémentaire.
+- Ajoute des tests de contrat pour ces indépendances et garde-fous.
+
+## 2.1.17 - 2026-12-19
+
+- Rend la livraison automatique de `.workspace.toml` réentrante quand la branche locale `chore/kit-update-<version>` subsiste après une tentative échouée.
+- Réutilise uniquement une branche existante dont l'historique et le diff correspondent au changement de manifeste attendu; sinon, crée une branche de récupération sans toucher au worktree occupé.
+- Détecte une PR déjà ouverte pour éviter de la créer une seconde fois.
+- Ajoute des tests d'intégration avec dépôt Git distant temporaire pour les branches réutilisables et occupées.
+
 ## 2.1.16 - 2026-12-18
 
 - Rend la récupération du contrôle navigateur concrète et commune à Codex et Claude, avec distinction entre navigateur installé, Playwright, capacité réellement exposée, session et permissions.

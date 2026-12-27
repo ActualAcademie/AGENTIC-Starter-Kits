@@ -1,15 +1,17 @@
 # Agentic Starter Kit pour Codex
 
-<!-- Version: 2.1.16 -->
+<!-- Version: 2.1.22 -->
 Le contrôle navigateur est diagnostiqué séparément du navigateur installé. Le kit réattache une session existante quand il le peut et sélectionne une solution de repli qui ne prétend pas contrôler Chrome utilisateur.
 
-La version 2.1.16 utilise le kit installé si la vérification réseau échoue, tente GitHub CLI en secours et espace les nouvelles tentatives.
+La version 2.1.20 ajoute une vérification et une synchronisation par fetch Git borné si les routes raw, GitHub CLI ou archive sont indisponibles.
 
 Le kit transforme Codex en Coordinateur de projet. Il charge les règles du projet, route le travail vers des agents spécialisés, conserve un état de reprise et vérifie les preuves de livraison. Les agents spécialisés restent dans leur domaine; le Coordinateur planifie, intègre et suit le flux.
 
+La synchronisation shared essaie raw et GitHub CLI, puis un fetch Git limité dans le temps. Si les transports échouent, elle conserve le kit installé et fournit un diagnostic sans boucle de tentatives.
+
 ## Installation prise en charge
 
-L'installation `shared` est l'unique mode pris en charge. Elle installe une copie du kit dans le registre commun de la machine et relie le projet à cette copie. Ne copiez pas manuellement `AGENTS.md` ou `.codex`.
+L'installation `shared` est l'unique mode pris en charge. Elle installe une copie du kit dans le registre commun de la machine et relie le projet à cette copie. Ne copiez pas manuellement `AGENTS.md` ou `.codex`. Les scripts de démarrage suivent aussi le lien symbolique du script lui-même afin de résoudre le registre du kit, puis valident le lien de point d'entrée du projet.
 
 ```bash
 bash install.sh --kit codex --mode shared --target "/chemin/absolu/vers/mon-projet"
@@ -61,5 +63,7 @@ Le kit ne modifie pas l'orchestrateur Codex et ne peut pas garantir qu'une plate
 La version affichée est maintenue avec `VERSION` et `.codex/KIT.toml`. Consulter [VERSIONING.md](../VERSIONING.md) pour les changements et releases.
 
 ## Clôture automatique du runtime
+
+À `SessionStart`, le réparateur runtime est exécutable et résout la racine Git du projet séparément de son chemin d’installation shared. Il peut ainsi normaliser et valider le runtime local sans confondre le projet avec le kit.
 
 Avant de rendre la main, le garde canonise les statuts descriptifs uniquement si le Goal natif est terminé, que la livraison et la PR sont vérifiées, que la CI est réussie, que la branche distante est relue et qu'aucune case ne reste ouverte. Il ferme alors automatiquement l'action suivante et marque la session terminée. Si une preuve ou une case manque, il conserve l'état courant et le garde indique le contrôle restant.

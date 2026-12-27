@@ -2,9 +2,9 @@
 
 Kit partagé d'orchestration pour Codex et Claude Code. Il transforme une demande en processus de travail traçable, avec cahier des charges, conception, agents spécialisés, tests, GitFlow, contrôles de livraison et reprise autonome.
 
-Version actuelle **2.1.16**. Les points d'entrée Codex et Claude sont alignés sur cette version.
+Version actuelle **2.1.22**. Les points d'entrée Codex et Claude sont alignés sur cette version.
 
-[![Version](https://img.shields.io/badge/version-2.1.16-blue.svg)](VERSION)
+[![Version](https://img.shields.io/badge/version-2.1.22-blue.svg)](VERSION)
 
 La branche `dev` peut être alimentée automatiquement par les agents autorisés. La promotion vers `main` reste soumise à une demande humaine explicite.
 
@@ -23,9 +23,10 @@ La branche `dev` peut être alimentée automatiquement par les agents autorisés
 - `blocked` est réservé à une dépendance externe réellement inaccessible ou à une décision humaine indispensable.
 - Une conclusion exige des preuves, un état runtime cohérent et une livraison vérifiée.
 - Avant push, le registre exige des preuves pour toutes les portes locales. Seules les portes d’intégration et de livraison peuvent rester `pending` jusqu’aux preuves du push, de la PR, de la CI verte et de la fusion. La clôture exige alors toutes les portes vérifiées.
-- Une vérification réseau indisponible ne bloque pas le démarrage : le kit installé est validé, le diagnostic est conservé et les tentatives sont espacées. GitHub CLI est essayé après l’échec de la source `raw.githubusercontent.com`.
+- Une vérification réseau indisponible ne bloque pas le démarrage : le kit installé est validé, le diagnostic est conservé et les tentatives sont espacées. Après `raw.githubusercontent.com` et GitHub CLI, un fetch Git borné peut vérifier la version et fournir les fichiers du commit `main`; le kit installé reste intact si les voies échouent.
 - Un échec du contrôle navigateur déclenche un diagnostic de la capacité exposée, de la session et de l'onglet. La réparation est bornée et le fallback respecte la preuve attendue.
 - Les verrous de démarrage et de synchronisation sont libérés par leur propriétaire, récupérés s'ils sont périmés et conservés s'ils sont actifs ou ambigus; la synchronisation reste bornée et diagnostiquée.
+- Les scripts d’entrée symboliques résolvent leur cible dans le registre partagé avant de contrôler le point d'entrée du projet.
 - La CI exécute la suite complète des tests shell des deux kits, pas seulement une sélection fixe.
 
 Le détail des fonctionnalités et des tests est disponible dans [docs/IMPLEMENTED-FEATURES.md](docs/IMPLEMENTED-FEATURES.md).
@@ -153,6 +154,8 @@ Les contrôles locaux, les tests projet, les tests sandbox Codex et Claude, la C
 ## Runtime, hooks et continuité
 
 Chaque projet possède un `RUNTIME-STATE.md` local. Le kit shared ne mélange jamais le runtime de deux projets ou de deux conversations.
+
+À `SessionStart`, Codex et Claude résolvent explicitement la racine Git avant l’auto-réparation du runtime. Les scripts de réparation sont exécutables dans la distribution shared; si le runtime est absent ou non canonique, sa normalisation sauvegardée s’exécute avant les validateurs.
 
 Le runtime conserve le Goal, l'état d'exécution, l'action courante, la prochaine action, les portes ouvertes, les agents créés et les preuves. `guard-before-response.sh` refuse une conclusion si une action autonome, une preuve ou une livraison reste ouverte.
 

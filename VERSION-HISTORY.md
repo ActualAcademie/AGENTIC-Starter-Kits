@@ -4,6 +4,12 @@ Chronologie des versions publiées et des versions préparées dans le dépôt. 
 
 | Version | Date | Évolution |
 |---|---|---|
+| 2.1.22 | 2026-12-20 | Corrige les lanceurs symboliques du kit partagé pour résoudre l’installation active, avec régression Codex/Claude. |
+| 2.1.21 | 2026-12-20 | Corrige la racine Git et le mode exécutable de l’auto-réparation runtime Codex/Claude, avec validation SessionStart. |
+| 2.1.20 | 2026-12-20 | Ajoute le secours Git borné pour vérifier et synchroniser le kit lorsque les transports HTTP échouent, avec tests Codex/Claude. |
+| 2.1.19 | 2026-12-20 | Répare les points d'entrée shared via leur cible régulière, valide strictement les liens actifs et teste Codex/Claude. |
+| 2.1.18 | 2026-12-19 | Sépare les routes GitHub et la vérification des Goals, et empêche les rattachements non prouvés ou les Goals en double. |
+| 2.1.17 | 2026-12-19 | Rend la livraison automatique du manifeste réentrante, réutilise uniquement les branches sûres et préserve les worktrees actifs. |
 | 2.1.16 | 2026-12-18 | Renforce la récupération navigateur Codex/Claude, les solutions de repli selon la preuve et les tests de panne. |
 | 2.1.15 | 2026-12-18 | Utilise le kit local après échec réseau, tente GitHub CLI en secours et espace les reprises. |
 | 2.1.14 | 2026-12-11 | Corrige la lecture des clés runtime historiques dupliquées et ajoute des tests de garde Codex/Claude. |
